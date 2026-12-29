@@ -19,7 +19,7 @@ inline void DrawUI() {
 
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigColorEditFlags =
-            ImGuiExtraColorEditFlags_PrimordialisStyle | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_DisplayRGB;
+            ImGuiColorEditFlags_Float | ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_DisplayRGB;
 
     DrawMaterialsEditor();
     DrawBiomeTypesEditor();

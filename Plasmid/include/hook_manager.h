@@ -26,6 +26,8 @@ namespace P {
             std::vector<Function> hooks;
             Function original = nullptr;
 
+            std::vector<float> priorities;
+
             const char* name = nullptr;
         };
 
@@ -143,14 +145,27 @@ namespace P {
 
     template<Internal::FixedString name, typename Ret, typename... Args>
     void Hook(
-        Ret (*function)(Args...)
+        Ret (*function)(Args...),
+        float priority = 0
     ) {
         using Chain = Internal::HookChain<Ret, Args...>;
         using Disp = Internal::Dispatcher<name, Ret, Args...>;
 
-        auto chain = Internal::GetOrCreateChain<Chain>((const char *) name.data);
+        Chain* chain = Internal::GetOrCreateChain<Chain>((const char *) name.data);
 
-        chain->hooks.push_back(function);
+        bool added = false;
+        for (auto i = 0; i < chain->hooks.size(); i++) {
+            if (chain->priorities[i] < priority) {
+                chain->hooks.insert(chain->hooks.begin() + i, function);
+                chain->priorities.insert(chain->priorities.begin() + i, priority);
+                added = true;
+                break;
+            }
+        }
+        if (not added) {
+            chain->hooks.push_back(function);
+            chain->priorities.push_back(priority);
+        }
 
         if (!chain->original) {
             Disp::chain = chain;

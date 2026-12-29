@@ -1,4 +1,5 @@
 # TO-DO:
-- Re-add lua config support
+- Config support
 - Support shader replacements
 - Support translations.tsv
+- Linux support

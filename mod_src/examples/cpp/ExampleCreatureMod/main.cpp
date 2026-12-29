@@ -44,7 +44,8 @@ void OnInitBiomes() {
     }
 
     // Add creature spawns like this
-    P::add_creature_spawn_chance(P::get_biome_index(P::str_to_id("STRT")), P::HashId("Antenna Bug Clone"), 1.0f, 1, 1.0f);
+    P::add_creature_spawn_chance(P::get_biome_index(P::str_to_id("STRT")), P::HashId("Antenna Bug Clone"), 0.1f, 1, 1.0f);
+    P::add_creature_spawn_chance(P::get_biome_index(P::str_to_id("TOXC")), P::HashId("Green Fish"), 0.01f, 1, 1.0f);
 }
 
 void P::InitialiseMod() {

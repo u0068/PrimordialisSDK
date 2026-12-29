@@ -24,6 +24,18 @@ inline float min_abs(float param_1, float param_2) { return Resolve<float(*)(flo
 inline float max_abs(float param_1, float param_2) { return Resolve<float(*)(float, float)>("max_abs")(param_1, param_2); }
 inline float sinc(float param_1) { return Resolve<float(*)(float)>("sinc")(param_1); }
 inline float sinc_normalized(float param_1) { return Resolve<float(*)(float)>("sinc_normalized")(param_1); }
+inline uint8_2 operator*(uchar param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uchar, uint8_2)>("operator*")(param_1, param_2); }
+inline uint8_2 operator*(uint8_2 param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2, uchar)>("operator*")(param_1, param_2); }
+inline uint8_2 operator/(uint8_2 param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2, uchar)>("operator/")(param_1, param_2); }
+inline uint8_2 operator+(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("operator+")(param_1, param_2); }
+inline uint8_2 operator-(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("operator-")(param_1, param_2); }
+inline uint8_2 operator+(uint8_2 param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2, uchar)>("operator+")(param_1, param_2); }
+inline uint8_2 operator+(uchar param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uchar, uint8_2)>("operator+")(param_1, param_2); }
+inline uint8_2 operator-(uint8_2 param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2, uchar)>("operator-")(param_1, param_2); }
+inline uint8_2 operator-(uchar param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uchar, uint8_2)>("operator-")(param_1, param_2); }
+inline uint8_2 operator-(uint8_2 param_1) { return Resolve<uint8_2(*)(uint8_2)>("operator-")(param_1); }
+inline bool operator==(uint8_2 param_1, uint8_2 param_2) { return Resolve<bool(*)(uint8_2, uint8_2)>("operator==")(param_1, param_2); }
+inline bool operator!=(uint8_2 param_1, uint8_2 param_2) { return Resolve<bool(*)(uint8_2, uint8_2)>("operator!=")(param_1, param_2); }
 inline uchar dot(uint8_2 param_1, uint8_2 param_2) { return Resolve<uchar(*)(uint8_2, uint8_2)>("dot")(param_1, param_2); }
 inline float norm(uint8_2 param_1) { return Resolve<float(*)(uint8_2)>("norm")(param_1); }
 inline uchar normsq(uint8_2 param_1) { return Resolve<uchar(*)(uint8_2)>("normsq")(param_1); }
@@ -34,6 +46,8 @@ inline uint8_2 proj(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*
 inline uint8_2 rej(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("rej")(param_1, param_2); }
 inline uint8_2 multiply_components(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("multiply_components")(param_1, param_2); }
 inline uint8_2 divide_components(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("divide_components")(param_1, param_2); }
+inline uint8_2 operator*(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("operator*")(param_1, param_2); }
+inline uint8_2 operator/(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("operator/")(param_1, param_2); }
 inline uint8_2 invert_components(uint8_2 param_1) { return Resolve<uint8_2(*)(uint8_2)>("invert_components")(param_1); }
 inline uchar sum(uint8_2 param_1) { return Resolve<uchar(*)(uint8_2)>("sum")(param_1); }
 inline bool all_less_than(uint8_2 param_1, uint8_2 param_2) { return Resolve<bool(*)(uint8_2, uint8_2)>("all_less_than")(param_1, param_2); }
@@ -47,6 +61,24 @@ inline uint8_2 pow_per_axis(uint8_2 param_1, uchar param_2) { return Resolve<uin
 inline uint8_2 lerp_per_axis(uint8_2 param_1, uint8_2 param_2, uint8_2 param_3) { return Resolve<uint8_2(*)(uint8_2, uint8_2, uint8_2)>("lerp_per_axis")(param_1, param_2, param_3); }
 inline uint8_2 mod_per_axis(uint8_2 param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2, uint8_2)>("mod_per_axis")(param_1, param_2); }
 inline uint8_2 mod_per_axis(uint8_2 param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2, uchar)>("mod_per_axis")(param_1, param_2); }
+inline uint8_2 operator+=(uint8_2* param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2*, uint8_2)>("operator+=")(param_1, param_2); }
+inline uint8_2 operator-=(uint8_2* param_1, uint8_2 param_2) { return Resolve<uint8_2(*)(uint8_2*, uint8_2)>("operator-=")(param_1, param_2); }
+// inline uint8_2 operator+=(uint8_2* param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2*, uchar)>("operator+=")(param_1, param_2); }
+// inline uint8_2 operator-=(uint8_2* param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2*, uchar)>("operator-=")(param_1, param_2); }
+// inline uint8_2 operator*=(uint8_2* param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2*, uchar)>("operator*=")(param_1, param_2); }
+// inline uint8_2 operator/=(uint8_2* param_1, uchar param_2) { return Resolve<uint8_2(*)(uint8_2*, uchar)>("operator/=")(param_1, param_2); }
+// inline uint8_3* operator*(uint8_3* __return_storage_ptr__, uchar param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uchar, uint8_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator*(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator/(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator+(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator+(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator+(uint8_3* __return_storage_ptr__, uchar param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uchar, uint8_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-(uint8_3* __return_storage_ptr__, uchar param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uchar, uint8_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-(uint8_3* __return_storage_ptr__, uint8_3* param_1) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(uint8_3* param_1, uint8_3* param_2) { return Resolve<bool(*)(uint8_3*, uint8_3*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(uint8_3* param_1, uint8_3* param_2) { return Resolve<bool(*)(uint8_3*, uint8_3*)>("operator!=")(param_1, param_2); }
 inline uchar dot(uint8_3* param_1, uint8_3* param_2) { return Resolve<uchar(*)(uint8_3*, uint8_3*)>("dot")(param_1, param_2); }
 inline float norm(uint8_3* param_1) { return Resolve<float(*)(uint8_3*)>("norm")(param_1); }
 inline uchar normsq(uint8_3* param_1) { return Resolve<uchar(*)(uint8_3*)>("normsq")(param_1); }
@@ -57,6 +89,8 @@ inline uint8_3* proj(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3*
 inline uint8_3* rej(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline uint8_3* multiply_components(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline uint8_3* divide_components(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator*(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator/(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline uint8_3* invert_components(uint8_3* __return_storage_ptr__, uint8_3* param_1) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline uchar sum(uint8_3* param_1) { return Resolve<uchar(*)(uint8_3*)>("sum")(param_1); }
 inline bool all_less_than(uint8_3* param_1, uint8_3* param_2) { return Resolve<bool(*)(uint8_3*, uint8_3*)>("all_less_than")(param_1, param_2); }
@@ -70,6 +104,24 @@ inline uint8_3* pow_per_axis(uint8_3* __return_storage_ptr__, uint8_3* param_1, 
 inline uint8_3* lerp_per_axis(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2, uint8_3* param_3) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*, uint8_3*)>("lerp_per_axis")(__return_storage_ptr__, param_1, param_2, param_3); }
 inline uint8_3* mod_per_axis(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
 inline uint8_3* mod_per_axis(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator+=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uint8_3* param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uint8_3*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator+=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator-=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator*=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint8_3* operator/=(uint8_3* __return_storage_ptr__, uint8_3* param_1, uchar param_2) { return Resolve<uint8_3*(*)(uint8_3*, uint8_3*, uchar)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
+inline uint8_4 operator*(uchar param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uchar, uint8_4)>("operator*")(param_1, param_2); }
+inline uint8_4 operator*(uint8_4 param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4, uchar)>("operator*")(param_1, param_2); }
+inline uint8_4 operator/(uint8_4 param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4, uchar)>("operator/")(param_1, param_2); }
+inline uint8_4 operator+(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("operator+")(param_1, param_2); }
+inline uint8_4 operator-(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("operator-")(param_1, param_2); }
+inline uint8_4 operator+(uint8_4 param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4, uchar)>("operator+")(param_1, param_2); }
+inline uint8_4 operator+(uchar param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uchar, uint8_4)>("operator+")(param_1, param_2); }
+inline uint8_4 operator-(uint8_4 param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4, uchar)>("operator-")(param_1, param_2); }
+inline uint8_4 operator-(uchar param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uchar, uint8_4)>("operator-")(param_1, param_2); }
+inline uint8_4 operator-(uint8_4 param_1) { return Resolve<uint8_4(*)(uint8_4)>("operator-")(param_1); }
+inline bool operator==(uint8_4 param_1, uint8_4 param_2) { return Resolve<bool(*)(uint8_4, uint8_4)>("operator==")(param_1, param_2); }
+inline bool operator!=(uint8_4 param_1, uint8_4 param_2) { return Resolve<bool(*)(uint8_4, uint8_4)>("operator!=")(param_1, param_2); }
 inline uchar dot(uint8_4 param_1, uint8_4 param_2) { return Resolve<uchar(*)(uint8_4, uint8_4)>("dot")(param_1, param_2); }
 inline float norm(uint8_4 param_1) { return Resolve<float(*)(uint8_4)>("norm")(param_1); }
 inline uchar normsq(uint8_4 param_1) { return Resolve<uchar(*)(uint8_4)>("normsq")(param_1); }
@@ -80,6 +132,8 @@ inline uint8_4 proj(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*
 inline uint8_4 rej(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("rej")(param_1, param_2); }
 inline uint8_4 multiply_components(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("multiply_components")(param_1, param_2); }
 inline uint8_4 divide_components(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("divide_components")(param_1, param_2); }
+inline uint8_4 operator*(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("operator*")(param_1, param_2); }
+inline uint8_4 operator/(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("operator/")(param_1, param_2); }
 inline uint8_4 invert_components(uint8_4 param_1) { return Resolve<uint8_4(*)(uint8_4)>("invert_components")(param_1); }
 inline uchar sum(uint8_4 param_1) { return Resolve<uchar(*)(uint8_4)>("sum")(param_1); }
 inline bool all_less_than(uint8_4 param_1, uint8_4 param_2) { return Resolve<bool(*)(uint8_4, uint8_4)>("all_less_than")(param_1, param_2); }
@@ -93,6 +147,24 @@ inline uint8_4 pow_per_axis(uint8_4 param_1, uchar param_2) { return Resolve<uin
 inline uint8_4 lerp_per_axis(uint8_4 param_1, uint8_4 param_2, uint8_4 param_3) { return Resolve<uint8_4(*)(uint8_4, uint8_4, uint8_4)>("lerp_per_axis")(param_1, param_2, param_3); }
 inline uint8_4 mod_per_axis(uint8_4 param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4, uint8_4)>("mod_per_axis")(param_1, param_2); }
 inline uint8_4 mod_per_axis(uint8_4 param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4, uchar)>("mod_per_axis")(param_1, param_2); }
+inline uint8_4 operator+=(uint8_4* param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4*, uint8_4)>("operator+=")(param_1, param_2); }
+inline uint8_4 operator-=(uint8_4* param_1, uint8_4 param_2) { return Resolve<uint8_4(*)(uint8_4*, uint8_4)>("operator-=")(param_1, param_2); }
+// inline uint8_4 operator+=(uint8_4* param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4*, uchar)>("operator+=")(param_1, param_2); }
+// inline uint8_4 operator-=(uint8_4* param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4*, uchar)>("operator-=")(param_1, param_2); }
+// inline uint8_4 operator*=(uint8_4* param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4*, uchar)>("operator*=")(param_1, param_2); }
+// inline uint8_4 operator/=(uint8_4* param_1, uchar param_2) { return Resolve<uint8_4(*)(uint8_4*, uchar)>("operator/=")(param_1, param_2); }
+inline int_2 operator*(int param_1, int_2 param_2) { return Resolve<int_2(*)(int, int_2)>("operator*")(param_1, param_2); }
+inline int_2 operator*(int_2 param_1, int param_2) { return Resolve<int_2(*)(int_2, int)>("operator*")(param_1, param_2); }
+inline int_2 operator/(int_2 param_1, int param_2) { return Resolve<int_2(*)(int_2, int)>("operator/")(param_1, param_2); }
+inline int_2 operator+(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("operator+")(param_1, param_2); }
+inline int_2 operator-(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("operator-")(param_1, param_2); }
+inline int_2 operator+(int_2 param_1, int param_2) { return Resolve<int_2(*)(int_2, int)>("operator+")(param_1, param_2); }
+inline int_2 operator+(int param_1, int_2 param_2) { return Resolve<int_2(*)(int, int_2)>("operator+")(param_1, param_2); }
+inline int_2 operator-(int_2 param_1, int param_2) { return Resolve<int_2(*)(int_2, int)>("operator-")(param_1, param_2); }
+inline int_2 operator-(int param_1, int_2 param_2) { return Resolve<int_2(*)(int, int_2)>("operator-")(param_1, param_2); }
+inline int_2 operator-(int_2 param_1) { return Resolve<int_2(*)(int_2)>("operator-")(param_1); }
+inline bool operator==(int_2 param_1, int_2 param_2) { return Resolve<bool(*)(int_2, int_2)>("operator==")(param_1, param_2); }
+inline bool operator!=(int_2 param_1, int_2 param_2) { return Resolve<bool(*)(int_2, int_2)>("operator!=")(param_1, param_2); }
 inline int dot(int_2 param_1, int_2 param_2) { return Resolve<int(*)(int_2, int_2)>("dot")(param_1, param_2); }
 inline float norm(int_2 param_1) { return Resolve<float(*)(int_2)>("norm")(param_1); }
 inline int normsq(int_2 param_1) { return Resolve<int(*)(int_2)>("normsq")(param_1); }
@@ -103,6 +175,8 @@ inline int_2 proj(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2,
 inline int_2 rej(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("rej")(param_1, param_2); }
 inline int_2 multiply_components(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("multiply_components")(param_1, param_2); }
 inline int_2 divide_components(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("divide_components")(param_1, param_2); }
+inline int_2 operator*(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("operator*")(param_1, param_2); }
+inline int_2 operator/(int_2 param_1, int_2 param_2) { return Resolve<int_2(*)(int_2, int_2)>("operator/")(param_1, param_2); }
 inline int_2 invert_components(int_2 param_1) { return Resolve<int_2(*)(int_2)>("invert_components")(param_1); }
 inline int sum(int_2 param_1) { return Resolve<int(*)(int_2)>("sum")(param_1); }
 inline bool all_less_than(int_2 param_1, int_2 param_2) { return Resolve<bool(*)(int_2, int_2)>("all_less_than")(param_1, param_2); }
@@ -119,6 +193,24 @@ inline int_2 mod_per_axis(int_2 param_1, int param_2) { return Resolve<int_2(*)(
 inline int_2 abs_per_axis(int_2 param_1) { return Resolve<int_2(*)(int_2)>("abs_per_axis")(param_1); }
 inline int_2 sign_per_axis(int_2 param_1) { return Resolve<int_2(*)(int_2)>("sign_per_axis")(param_1); }
 inline int_2 sign_not_zero_per_axis(int_2 param_1) { return Resolve<int_2(*)(int_2)>("sign_not_zero_per_axis")(param_1); }
+inline int_2 operator+=(int_2* param_1, int_2 param_2) { return Resolve<int_2(*)(int_2*, int_2)>("operator+=")(param_1, param_2); }
+inline int_2 operator-=(int_2* param_1, int_2 param_2) { return Resolve<int_2(*)(int_2*, int_2)>("operator-=")(param_1, param_2); }
+// inline int_2 operator+=(int_2* param_1, int param_2) { return Resolve<int_2(*)(int_2*, int)>("operator+=")(param_1, param_2); }
+// inline int_2 operator-=(int_2* param_1, int param_2) { return Resolve<int_2(*)(int_2*, int)>("operator-=")(param_1, param_2); }
+// inline int_2 operator*=(int_2* param_1, int param_2) { return Resolve<int_2(*)(int_2*, int)>("operator*=")(param_1, param_2); }
+// inline int_2 operator/=(int_2* param_1, int param_2) { return Resolve<int_2(*)(int_2*, int)>("operator/=")(param_1, param_2); }
+inline uint_2 operator*(uint param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint, uint_2)>("operator*")(param_1, param_2); }
+inline uint_2 operator*(uint_2 param_1, uint param_2) { return Resolve<uint_2(*)(uint_2, uint)>("operator*")(param_1, param_2); }
+inline uint_2 operator/(uint_2 param_1, uint param_2) { return Resolve<uint_2(*)(uint_2, uint)>("operator/")(param_1, param_2); }
+inline uint_2 operator+(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("operator+")(param_1, param_2); }
+inline uint_2 operator-(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("operator-")(param_1, param_2); }
+inline uint_2 operator+(uint_2 param_1, uint param_2) { return Resolve<uint_2(*)(uint_2, uint)>("operator+")(param_1, param_2); }
+inline uint_2 operator+(uint param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint, uint_2)>("operator+")(param_1, param_2); }
+inline uint_2 operator-(uint_2 param_1, uint param_2) { return Resolve<uint_2(*)(uint_2, uint)>("operator-")(param_1, param_2); }
+inline uint_2 operator-(uint param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint, uint_2)>("operator-")(param_1, param_2); }
+inline uint_2 operator-(uint_2 param_1) { return Resolve<uint_2(*)(uint_2)>("operator-")(param_1); }
+inline bool operator==(uint_2 param_1, uint_2 param_2) { return Resolve<bool(*)(uint_2, uint_2)>("operator==")(param_1, param_2); }
+inline bool operator!=(uint_2 param_1, uint_2 param_2) { return Resolve<bool(*)(uint_2, uint_2)>("operator!=")(param_1, param_2); }
 inline uint dot(uint_2 param_1, uint_2 param_2) { return Resolve<uint(*)(uint_2, uint_2)>("dot")(param_1, param_2); }
 inline float norm(uint_2 param_1) { return Resolve<float(*)(uint_2)>("norm")(param_1); }
 inline uint normsq(uint_2 param_1) { return Resolve<uint(*)(uint_2)>("normsq")(param_1); }
@@ -129,6 +221,8 @@ inline uint_2 proj(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(ui
 inline uint_2 rej(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("rej")(param_1, param_2); }
 inline uint_2 multiply_components(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("multiply_components")(param_1, param_2); }
 inline uint_2 divide_components(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("divide_components")(param_1, param_2); }
+inline uint_2 operator*(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("operator*")(param_1, param_2); }
+inline uint_2 operator/(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("operator/")(param_1, param_2); }
 inline uint_2 invert_components(uint_2 param_1) { return Resolve<uint_2(*)(uint_2)>("invert_components")(param_1); }
 inline uint sum(uint_2 param_1) { return Resolve<uint(*)(uint_2)>("sum")(param_1); }
 inline bool all_less_than(uint_2 param_1, uint_2 param_2) { return Resolve<bool(*)(uint_2, uint_2)>("all_less_than")(param_1, param_2); }
@@ -142,6 +236,24 @@ inline uint_2 pow_per_axis(uint_2 param_1, uint param_2) { return Resolve<uint_2
 inline uint_2 lerp_per_axis(uint_2 param_1, uint_2 param_2, uint_2 param_3) { return Resolve<uint_2(*)(uint_2, uint_2, uint_2)>("lerp_per_axis")(param_1, param_2, param_3); }
 inline uint_2 mod_per_axis(uint_2 param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2, uint_2)>("mod_per_axis")(param_1, param_2); }
 inline uint_2 mod_per_axis(uint_2 param_1, uint param_2) { return Resolve<uint_2(*)(uint_2, uint)>("mod_per_axis")(param_1, param_2); }
+inline uint_2 operator+=(uint_2* param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2*, uint_2)>("operator+=")(param_1, param_2); }
+inline uint_2 operator-=(uint_2* param_1, uint_2 param_2) { return Resolve<uint_2(*)(uint_2*, uint_2)>("operator-=")(param_1, param_2); }
+// inline uint_2 operator+=(uint_2* param_1, uint param_2) { return Resolve<uint_2(*)(uint_2*, uint)>("operator+=")(param_1, param_2); }
+// inline uint_2 operator-=(uint_2* param_1, uint param_2) { return Resolve<uint_2(*)(uint_2*, uint)>("operator-=")(param_1, param_2); }
+// inline uint_2 operator*=(uint_2* param_1, uint param_2) { return Resolve<uint_2(*)(uint_2*, uint)>("operator*=")(param_1, param_2); }
+// inline uint_2 operator/=(uint_2* param_1, uint param_2) { return Resolve<uint_2(*)(uint_2*, uint)>("operator/=")(param_1, param_2); }
+// inline uint_3* operator*(uint_3* __return_storage_ptr__, uint param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint, uint_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator*(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator/(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator+(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator+(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator+(uint_3* __return_storage_ptr__, uint param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint, uint_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-(uint_3* __return_storage_ptr__, uint param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint, uint_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-(uint_3* __return_storage_ptr__, uint_3* param_1) { return Resolve<uint_3*(*)(uint_3*, uint_3*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(uint_3* param_1, uint_3* param_2) { return Resolve<bool(*)(uint_3*, uint_3*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(uint_3* param_1, uint_3* param_2) { return Resolve<bool(*)(uint_3*, uint_3*)>("operator!=")(param_1, param_2); }
 inline uint dot(uint_3* param_1, uint_3* param_2) { return Resolve<uint(*)(uint_3*, uint_3*)>("dot")(param_1, param_2); }
 inline float norm(uint_3* param_1) { return Resolve<float(*)(uint_3*)>("norm")(param_1); }
 inline uint normsq(uint_3* param_1) { return Resolve<uint(*)(uint_3*)>("normsq")(param_1); }
@@ -152,6 +264,8 @@ inline uint_3* proj(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* par
 inline uint_3* rej(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline uint_3* multiply_components(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline uint_3* divide_components(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator*(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator/(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline uint_3* invert_components(uint_3* __return_storage_ptr__, uint_3* param_1) { return Resolve<uint_3*(*)(uint_3*, uint_3*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline uint sum(uint_3* param_1) { return Resolve<uint(*)(uint_3*)>("sum")(param_1); }
 inline bool all_less_than(uint_3* param_1, uint_3* param_2) { return Resolve<bool(*)(uint_3*, uint_3*)>("all_less_than")(param_1, param_2); }
@@ -165,6 +279,24 @@ inline uint_3* pow_per_axis(uint_3* __return_storage_ptr__, uint_3* param_1, uin
 inline uint_3* lerp_per_axis(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2, uint_3* param_3) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*, uint_3*)>("lerp_per_axis")(__return_storage_ptr__, param_1, param_2, param_3); }
 inline uint_3* mod_per_axis(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
 inline uint_3* mod_per_axis(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator+=(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-=(uint_3* __return_storage_ptr__, uint_3* param_1, uint_3* param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint_3*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator+=(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator-=(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator*=(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_3* operator/=(uint_3* __return_storage_ptr__, uint_3* param_1, uint param_2) { return Resolve<uint_3*(*)(uint_3*, uint_3*, uint)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator*(uint_4* __return_storage_ptr__, uint param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint, uint_4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator*(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator/(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator+(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator+(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator+(uint_4* __return_storage_ptr__, uint param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint, uint_4*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-(uint_4* __return_storage_ptr__, uint param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint, uint_4*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-(uint_4* __return_storage_ptr__, uint_4* param_1) { return Resolve<uint_4*(*)(uint_4*, uint_4*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(uint_4* param_1, uint_4* param_2) { return Resolve<bool(*)(uint_4*, uint_4*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(uint_4* param_1, uint_4* param_2) { return Resolve<bool(*)(uint_4*, uint_4*)>("operator!=")(param_1, param_2); }
 inline uint dot(uint_4* param_1, uint_4* param_2) { return Resolve<uint(*)(uint_4*, uint_4*)>("dot")(param_1, param_2); }
 inline float norm(uint_4* param_1) { return Resolve<float(*)(uint_4*)>("norm")(param_1); }
 inline uint normsq(uint_4* param_1) { return Resolve<uint(*)(uint_4*)>("normsq")(param_1); }
@@ -175,6 +307,8 @@ inline uint_4* proj(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* par
 inline uint_4* rej(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline uint_4* multiply_components(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline uint_4* divide_components(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator*(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator/(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline uint_4* invert_components(uint_4* __return_storage_ptr__, uint_4* param_1) { return Resolve<uint_4*(*)(uint_4*, uint_4*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline uint sum(uint_4* param_1) { return Resolve<uint(*)(uint_4*)>("sum")(param_1); }
 inline bool all_less_than(uint_4* param_1, uint_4* param_2) { return Resolve<bool(*)(uint_4*, uint_4*)>("all_less_than")(param_1, param_2); }
@@ -188,6 +322,24 @@ inline uint_4* pow_per_axis(uint_4* __return_storage_ptr__, uint_4* param_1, uin
 inline uint_4* lerp_per_axis(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2, uint_4* param_3) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*, uint_4*)>("lerp_per_axis")(__return_storage_ptr__, param_1, param_2, param_3); }
 inline uint_4* mod_per_axis(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
 inline uint_4* mod_per_axis(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("mod_per_axis")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator+=(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-=(uint_4* __return_storage_ptr__, uint_4* param_1, uint_4* param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint_4*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator+=(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator-=(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator*=(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline uint_4* operator/=(uint_4* __return_storage_ptr__, uint_4* param_1, uint param_2) { return Resolve<uint_4*(*)(uint_4*, uint_4*, uint)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator*(int_3* __return_storage_ptr__, int param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int, int_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator*(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator/(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator+(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator+(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator+(int_3* __return_storage_ptr__, int param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int, int_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-(int_3* __return_storage_ptr__, int param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int, int_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-(int_3* __return_storage_ptr__, int_3* param_1) { return Resolve<int_3*(*)(int_3*, int_3*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(int_3* param_1, int_3* param_2) { return Resolve<bool(*)(int_3*, int_3*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(int_3* param_1, int_3* param_2) { return Resolve<bool(*)(int_3*, int_3*)>("operator!=")(param_1, param_2); }
 inline int dot(int_3* param_1, int_3* param_2) { return Resolve<int(*)(int_3*, int_3*)>("dot")(param_1, param_2); }
 inline float norm(int_3* param_1) { return Resolve<float(*)(int_3*)>("norm")(param_1); }
 inline int normsq(int_3* param_1) { return Resolve<int(*)(int_3*)>("normsq")(param_1); }
@@ -198,6 +350,8 @@ inline int_3* proj(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2
 inline int_3* rej(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline int_3* multiply_components(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline int_3* divide_components(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator*(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator/(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline int_3* invert_components(int_3* __return_storage_ptr__, int_3* param_1) { return Resolve<int_3*(*)(int_3*, int_3*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline int sum(int_3* param_1) { return Resolve<int(*)(int_3*)>("sum")(param_1); }
 inline bool all_less_than(int_3* param_1, int_3* param_2) { return Resolve<bool(*)(int_3*, int_3*)>("all_less_than")(param_1, param_2); }
@@ -214,16 +368,36 @@ inline int_3* mod_per_axis(int_3* __return_storage_ptr__, int_3* param_1, int pa
 inline int_3* abs_per_axis(int_3* __return_storage_ptr__, int_3* param_1) { return Resolve<int_3*(*)(int_3*, int_3*)>("abs_per_axis")(__return_storage_ptr__, param_1); }
 inline int_3* sign_per_axis(int_3* __return_storage_ptr__, int_3* param_1) { return Resolve<int_3*(*)(int_3*, int_3*)>("sign_per_axis")(__return_storage_ptr__, param_1); }
 inline int_3* sign_not_zero_per_axis(int_3* __return_storage_ptr__, int_3* param_1) { return Resolve<int_3*(*)(int_3*, int_3*)>("sign_not_zero_per_axis")(__return_storage_ptr__, param_1); }
-inline float dot(real_2 param_1, real_2 param_2) { return Resolve<float(*)(real_2, real_2)>("dot")(param_1, param_2); }
-inline float norm(real_2 param_1) { return Resolve<float(*)(real_2)>("norm")(param_1); }
+// inline int_3* operator+=(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-=(int_3* __return_storage_ptr__, int_3* param_1, int_3* param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int_3*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator+=(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator-=(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator*=(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_3* operator/=(int_3* __return_storage_ptr__, int_3* param_1, int param_2) { return Resolve<int_3*(*)(int_3*, int_3*, int)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
+inline real_2 operator*(float param_1, real_2 param_2) { return Resolve<real_2(*)(float, real_2)>("operator*")(param_1, param_2); }
+// inline real_2 operator*(real_2 param_1, float param_2) { return Resolve<real_2(*)(real_2, float)>("operator*")(param_1, param_2); }
+// inline real_2 operator/(real_2 param_1, float param_2) { return Resolve<real_2(*)(real_2, float)>("operator/")(param_1, param_2); }
+// inline real_2 operator+(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("operator+")(param_1, param_2); }
+// inline real_2 operator-(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("operator-")(param_1, param_2); }
+inline real_2 operator+(real_2 param_1, float param_2) { return Resolve<real_2(*)(real_2, float)>("operator+")(param_1, param_2); }
+inline real_2 operator+(float param_1, real_2 param_2) { return Resolve<real_2(*)(float, real_2)>("operator+")(param_1, param_2); }
+inline real_2 operator-(real_2 param_1, float param_2) { return Resolve<real_2(*)(real_2, float)>("operator-")(param_1, param_2); }
+inline real_2 operator-(float param_1, real_2 param_2) { return Resolve<real_2(*)(float, real_2)>("operator-")(param_1, param_2); }
+inline real_2 operator-(real_2 param_1) { return Resolve<real_2(*)(real_2)>("operator-")(param_1); }
+inline bool operator==(real_2 param_1, real_2 param_2) { return Resolve<bool(*)(real_2, real_2)>("operator==")(param_1, param_2); }
+inline bool operator!=(real_2 param_1, real_2 param_2) { return Resolve<bool(*)(real_2, real_2)>("operator!=")(param_1, param_2); }
+// inline float dot(real_2 param_1, real_2 param_2) { return Resolve<float(*)(real_2, real_2)>("dot")(param_1, param_2); }
+// inline float norm(real_2 param_1) { return Resolve<float(*)(real_2)>("norm")(param_1); }
 inline float normsq(real_2 param_1) { return Resolve<float(*)(real_2)>("normsq")(param_1); }
 inline real_2 normalize(real_2 param_1) { return Resolve<real_2(*)(real_2)>("normalize")(param_1); }
-inline real_2 normalize_or_zero(real_2 param_1) { return Resolve<real_2(*)(real_2)>("normalize_or_zero")(param_1); }
+// inline real_2 normalize_or_zero(real_2 param_1) { return Resolve<real_2(*)(real_2)>("normalize_or_zero")(param_1); }
 inline real_2 normalize_or_fallback(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("normalize_or_fallback")(param_1, param_2); }
 inline real_2 proj(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("proj")(param_1, param_2); }
 inline real_2 rej(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("rej")(param_1, param_2); }
 inline real_2 multiply_components(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("multiply_components")(param_1, param_2); }
 inline real_2 divide_components(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("divide_components")(param_1, param_2); }
+inline real_2 operator*(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("operator*")(param_1, param_2); }
+inline real_2 operator/(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("operator/")(param_1, param_2); }
 inline real_2 invert_components(real_2 param_1) { return Resolve<real_2(*)(real_2)>("invert_components")(param_1); }
 inline float sum(real_2 param_1) { return Resolve<float(*)(real_2)>("sum")(param_1); }
 inline bool all_less_than(real_2 param_1, real_2 param_2) { return Resolve<bool(*)(real_2, real_2)>("all_less_than")(param_1, param_2); }
@@ -244,18 +418,64 @@ inline real_2 ceil_per_axis(real_2 param_1) { return Resolve<real_2(*)(real_2)>(
 inline real_2 round_per_axis(real_2 param_1) { return Resolve<real_2(*)(real_2)>("round_per_axis")(param_1); }
 inline real_2 sin_per_axis(real_2 param_1) { return Resolve<real_2(*)(real_2)>("sin_per_axis")(param_1); }
 inline real_2 cos_per_axis(real_2 param_1) { return Resolve<real_2(*)(real_2)>("cos_per_axis")(param_1); }
+inline real_2 operator+=(real_2* param_1, real_2 param_2) { return Resolve<real_2(*)(real_2*, real_2)>("operator+=")(param_1, param_2); }
+inline real_2 operator-=(real_2* param_1, real_2 param_2) { return Resolve<real_2(*)(real_2*, real_2)>("operator-=")(param_1, param_2); }
+// inline real_2 operator+=(real_2* param_1, float param_2) { return Resolve<real_2(*)(real_2*, float)>("operator+=")(param_1, param_2); }
+// inline real_2 operator-=(real_2* param_1, float param_2) { return Resolve<real_2(*)(real_2*, float)>("operator-=")(param_1, param_2); }
+// inline real_2 operator*=(real_2* param_1, float param_2) { return Resolve<real_2(*)(real_2*, float)>("operator*=")(param_1, param_2); }
+// inline real_2 operator/=(real_2* param_1, float param_2) { return Resolve<real_2(*)(real_2*, float)>("operator/=")(param_1, param_2); }
+inline real_2 operator*(float param_1, int_2 param_2) { return Resolve<real_2(*)(float, int_2)>("operator*")(param_1, param_2); }
+inline real_2 operator*(int_2 param_1, float param_2) { return Resolve<real_2(*)(int_2, float)>("operator*")(param_1, param_2); }
 inline int_2x2* int_identity_2(int_2x2* __return_storage_ptr__, int param_1) { return Resolve<int_2x2*(*)(int_2x2*, int)>("int_identity_2")(__return_storage_ptr__, param_1); }
+// inline int_2x2* operator*(int_2x2* __return_storage_ptr__, int param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int, int_2x2*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator*(int_2x2* __return_storage_ptr__, int_2x2* param_1, int param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator/(int_2x2* __return_storage_ptr__, int_2x2* param_1, int param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator+(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator-(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
 inline int_2x2* transpose(int_2x2* __return_storage_ptr__, int_2x2* param_1) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*)>("transpose")(__return_storage_ptr__, param_1); }
+inline int_2 operator*(int_2x2* param_1, int_2 param_2) { return Resolve<int_2(*)(int_2x2*, int_2)>("operator*")(param_1, param_2); }
+inline int_2 operator*(int_2 param_1, int_2x2* param_2) { return Resolve<int_2(*)(int_2, int_2x2*)>("operator*")(param_1, param_2); }
+// inline int_2x2* operator*(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator+=(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator-=(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator*=(int_2x2* __return_storage_ptr__, int_2x2* param_1, int_2x2* param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int_2x2*)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator*=(int_2x2* __return_storage_ptr__, int_2x2* param_1, int param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline int_2x2* operator/=(int_2x2* __return_storage_ptr__, int_2x2* param_1, int param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*, int)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
 inline int_2x2* outer_product(int_2x2* __return_storage_ptr__, int_2 param_1, int_2 param_2) { return Resolve<int_2x2*(*)(int_2x2*, int_2, int_2)>("outer_product")(__return_storage_ptr__, param_1, param_2); }
 inline int tr(int_2x2* param_1) { return Resolve<int(*)(int_2x2*)>("tr")(param_1); }
 inline int det(int_2x2* param_1) { return Resolve<int(*)(int_2x2*)>("det")(param_1); }
 inline int_2x2* abs(int_2x2* __return_storage_ptr__, int_2x2* param_1) { return Resolve<int_2x2*(*)(int_2x2*, int_2x2*)>("abs")(__return_storage_ptr__, param_1); }
 inline real_2x2* real_identity_2(real_2x2* __return_storage_ptr__, float param_1) { return Resolve<real_2x2*(*)(real_2x2*, float)>("real_identity_2")(__return_storage_ptr__, param_1); }
+// inline real_2x2* operator*(real_2x2* __return_storage_ptr__, float param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, float, real_2x2*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator*(real_2x2* __return_storage_ptr__, real_2x2* param_1, float param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator/(real_2x2* __return_storage_ptr__, real_2x2* param_1, float param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, float)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator+(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator-(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
 inline real_2x2* transpose(real_2x2* __return_storage_ptr__, real_2x2* param_1) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*)>("transpose")(__return_storage_ptr__, param_1); }
+inline real_2 operator*(real_2x2* param_1, real_2 param_2) { return Resolve<real_2(*)(real_2x2*, real_2)>("operator*")(param_1, param_2); }
+inline real_2 operator*(real_2 param_1, real_2x2* param_2) { return Resolve<real_2(*)(real_2, real_2x2*)>("operator*")(param_1, param_2); }
+// inline real_2x2* operator*(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator+=(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator-=(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator*=(real_2x2* __return_storage_ptr__, real_2x2* param_1, real_2x2* param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, real_2x2*)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator*=(real_2x2* __return_storage_ptr__, real_2x2* param_1, float param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_2x2* operator/=(real_2x2* __return_storage_ptr__, real_2x2* param_1, float param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*, float)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
 inline real_2x2* outer_product(real_2x2* __return_storage_ptr__, real_2 param_1, real_2 param_2) { return Resolve<real_2x2*(*)(real_2x2*, real_2, real_2)>("outer_product")(__return_storage_ptr__, param_1, param_2); }
 inline float tr(real_2x2* param_1) { return Resolve<float(*)(real_2x2*)>("tr")(param_1); }
 inline float det(real_2x2* param_1) { return Resolve<float(*)(real_2x2*)>("det")(param_1); }
 inline real_2x2* abs(real_2x2* __return_storage_ptr__, real_2x2* param_1) { return Resolve<real_2x2*(*)(real_2x2*, real_2x2*)>("abs")(__return_storage_ptr__, param_1); }
+// inline real_3* operator*(real_3* __return_storage_ptr__, float param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, float, real_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator*(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator/(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator+(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator+(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator+(real_3* __return_storage_ptr__, float param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, float, real_3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-(real_3* __return_storage_ptr__, float param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, float, real_3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(real_3* param_1, real_3* param_2) { return Resolve<bool(*)(real_3*, real_3*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(real_3* param_1, real_3* param_2) { return Resolve<bool(*)(real_3*, real_3*)>("operator!=")(param_1, param_2); }
 inline float dot(real_3* param_1, real_3* param_2) { return Resolve<float(*)(real_3*, real_3*)>("dot")(param_1, param_2); }
 inline float norm(real_3* param_1) { return Resolve<float(*)(real_3*)>("norm")(param_1); }
 inline float normsq(real_3* param_1) { return Resolve<float(*)(real_3*)>("normsq")(param_1); }
@@ -266,6 +486,8 @@ inline real_3* proj(real_3* __return_storage_ptr__, real_3* param_1, real_3* par
 inline real_3* rej(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline real_3* multiply_components(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline real_3* divide_components(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator*(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator/(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline real_3* invert_components(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline float sum(real_3* param_1) { return Resolve<float(*)(real_3*)>("sum")(param_1); }
 inline bool all_less_than(real_3* param_1, real_3* param_2) { return Resolve<bool(*)(real_3*, real_3*)>("all_less_than")(param_1, param_2); }
@@ -286,6 +508,24 @@ inline real_3* ceil_per_axis(real_3* __return_storage_ptr__, real_3* param_1) { 
 inline real_3* round_per_axis(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("round_per_axis")(__return_storage_ptr__, param_1); }
 inline real_3* sin_per_axis(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("sin_per_axis")(__return_storage_ptr__, param_1); }
 inline real_3* cos_per_axis(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("cos_per_axis")(__return_storage_ptr__, param_1); }
+// inline real_3* operator+=(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-=(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator+=(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator-=(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator*=(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator/=(real_3* __return_storage_ptr__, real_3* param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_3*, float)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator*(real_4* __return_storage_ptr__, float param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, float, real_4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator*(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator/(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator+(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator+(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator+(real_4* __return_storage_ptr__, float param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, float, real_4*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-(real_4* __return_storage_ptr__, float param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, float, real_4*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-(real_4* __return_storage_ptr__, real_4* param_1) { return Resolve<real_4*(*)(real_4*, real_4*)>("operator-")(__return_storage_ptr__, param_1); }
+// inline bool operator==(real_4* param_1, real_4* param_2) { return Resolve<bool(*)(real_4*, real_4*)>("operator==")(param_1, param_2); }
+// inline bool operator!=(real_4* param_1, real_4* param_2) { return Resolve<bool(*)(real_4*, real_4*)>("operator!=")(param_1, param_2); }
 inline float dot(real_4* param_1, real_4* param_2) { return Resolve<float(*)(real_4*, real_4*)>("dot")(param_1, param_2); }
 inline float norm(real_4* param_1) { return Resolve<float(*)(real_4*)>("norm")(param_1); }
 inline float normsq(real_4* param_1) { return Resolve<float(*)(real_4*)>("normsq")(param_1); }
@@ -296,6 +536,8 @@ inline real_4* proj(real_4* __return_storage_ptr__, real_4* param_1, real_4* par
 inline real_4* rej(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("rej")(__return_storage_ptr__, param_1, param_2); }
 inline real_4* multiply_components(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("multiply_components")(__return_storage_ptr__, param_1, param_2); }
 inline real_4* divide_components(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("divide_components")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator*(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator/(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator/")(__return_storage_ptr__, param_1, param_2); }
 inline real_4* invert_components(real_4* __return_storage_ptr__, real_4* param_1) { return Resolve<real_4*(*)(real_4*, real_4*)>("invert_components")(__return_storage_ptr__, param_1); }
 inline float sum(real_4* param_1) { return Resolve<float(*)(real_4*)>("sum")(param_1); }
 inline bool all_less_than(real_4* param_1, real_4* param_2) { return Resolve<bool(*)(real_4*, real_4*)>("all_less_than")(param_1, param_2); }
@@ -316,14 +558,46 @@ inline real_4* ceil_per_axis(real_4* __return_storage_ptr__, real_4* param_1) { 
 inline real_4* round_per_axis(real_4* __return_storage_ptr__, real_4* param_1) { return Resolve<real_4*(*)(real_4*, real_4*)>("round_per_axis")(__return_storage_ptr__, param_1); }
 inline real_4* sin_per_axis(real_4* __return_storage_ptr__, real_4* param_1) { return Resolve<real_4*(*)(real_4*, real_4*)>("sin_per_axis")(__return_storage_ptr__, param_1); }
 inline real_4* cos_per_axis(real_4* __return_storage_ptr__, real_4* param_1) { return Resolve<real_4*(*)(real_4*, real_4*)>("cos_per_axis")(__return_storage_ptr__, param_1); }
+// inline real_4* operator+=(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-=(real_4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator+=(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator-=(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator*=(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator/=(real_4* __return_storage_ptr__, real_4* param_1, float param_2) { return Resolve<real_4*(*)(real_4*, real_4*, float)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
 inline real_3x3* real_identity_3(real_3x3* __return_storage_ptr__, float param_1) { return Resolve<real_3x3*(*)(real_3x3*, float)>("real_identity_3")(__return_storage_ptr__, param_1); }
+// inline real_3x3* operator*(real_3x3* __return_storage_ptr__, float param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, float, real_3x3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator*(real_3x3* __return_storage_ptr__, real_3x3* param_1, float param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator/(real_3x3* __return_storage_ptr__, real_3x3* param_1, float param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, float)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator+(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator-(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
 inline real_3x3* transpose(real_3x3* __return_storage_ptr__, real_3x3* param_1) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*)>("transpose")(__return_storage_ptr__, param_1); }
+// inline real_3* operator*(real_3* __return_storage_ptr__, real_3x3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3x3*, real_3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3* operator*(real_3* __return_storage_ptr__, real_3* param_1, real_3x3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3x3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator*(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator+=(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator-=(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator*=(real_3x3* __return_storage_ptr__, real_3x3* param_1, real_3x3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, real_3x3*)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator*=(real_3x3* __return_storage_ptr__, real_3x3* param_1, float param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_3x3* operator/=(real_3x3* __return_storage_ptr__, real_3x3* param_1, float param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*, float)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
 inline real_3x3* outer_product(real_3x3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3x3*(*)(real_3x3*, real_3*, real_3*)>("outer_product")(__return_storage_ptr__, param_1, param_2); }
 inline float tr(real_3x3* param_1) { return Resolve<float(*)(real_3x3*)>("tr")(param_1); }
 inline float det(real_3x3* param_1) { return Resolve<float(*)(real_3x3*)>("det")(param_1); }
 inline real_3x3* abs(real_3x3* __return_storage_ptr__, real_3x3* param_1) { return Resolve<real_3x3*(*)(real_3x3*, real_3x3*)>("abs")(__return_storage_ptr__, param_1); }
 inline real_4x4* real_identity_4(real_4x4* __return_storage_ptr__, float param_1) { return Resolve<real_4x4*(*)(real_4x4*, float)>("real_identity_4")(__return_storage_ptr__, param_1); }
+// inline real_4x4* operator*(real_4x4* __return_storage_ptr__, float param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, float, real_4x4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator*(real_4x4* __return_storage_ptr__, real_4x4* param_1, float param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator/(real_4x4* __return_storage_ptr__, real_4x4* param_1, float param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, float)>("operator/")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator+(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator+")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator-(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator-")(__return_storage_ptr__, param_1, param_2); }
 inline real_4x4* transpose(real_4x4* __return_storage_ptr__, real_4x4* param_1) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*)>("transpose")(__return_storage_ptr__, param_1); }
+// inline real_4* operator*(real_4* __return_storage_ptr__, real_4x4* param_1, real_4* param_2) { return Resolve<real_4*(*)(real_4*, real_4x4*, real_4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4* operator*(real_4* __return_storage_ptr__, real_4* param_1, real_4x4* param_2) { return Resolve<real_4*(*)(real_4*, real_4*, real_4x4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator*(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator+=(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator+=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator-=(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator-=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator*=(real_4x4* __return_storage_ptr__, real_4x4* param_1, real_4x4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, real_4x4*)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator*=(real_4x4* __return_storage_ptr__, real_4x4* param_1, float param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
+// inline real_4x4* operator/=(real_4x4* __return_storage_ptr__, real_4x4* param_1, float param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4x4*, float)>("operator/=")(__return_storage_ptr__, param_1, param_2); }
 inline real_4x4* outer_product(real_4x4* __return_storage_ptr__, real_4* param_1, real_4* param_2) { return Resolve<real_4x4*(*)(real_4x4*, real_4*, real_4*)>("outer_product")(__return_storage_ptr__, param_1, param_2); }
 inline float tr(real_4x4* param_1) { return Resolve<float(*)(real_4x4*)>("tr")(param_1); }
 inline float det(real_4x4* param_1) { return Resolve<float(*)(real_4x4*)>("det")(param_1); }
@@ -346,7 +620,7 @@ inline int axes_sum(int_3* param_1) { return Resolve<int(*)(int_3*)>("axes_sum")
 inline real_2 perp(real_2 param_1) { return Resolve<real_2(*)(real_2)>("perp")(param_1); }
 inline real_3* perp_xy(real_3* __return_storage_ptr__, real_3* param_1) { return Resolve<real_3*(*)(real_3*, real_3*)>("perp_xy")(__return_storage_ptr__, param_1); }
 inline real_3* cross(real_3* __return_storage_ptr__, real_3* param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_3*)>("cross")(__return_storage_ptr__, param_1, param_2); }
-inline float cross(real_2 param_1, real_2 param_2) { return Resolve<float(*)(real_2, real_2)>("cross")(param_1, param_2); }
+// inline float cross(real_2 param_1, real_2 param_2) { return Resolve<float(*)(real_2, real_2)>("cross")(param_1, param_2); }
 inline real_2 complexx(real_2 param_1, real_2 param_2) { return Resolve<real_2(*)(real_2, real_2)>("complexx")(param_1, param_2); }
 inline real_3* complexx_xy(real_3* __return_storage_ptr__, real_3* param_1, real_2 param_2) { return Resolve<real_3*(*)(real_3*, real_3*, real_2)>("complexx_xy")(__return_storage_ptr__, param_1, param_2); }
 inline real_3* complexx_xy(real_3* __return_storage_ptr__, real_2 param_1, real_3* param_2) { return Resolve<real_3*(*)(real_3*, real_2, real_3*)>("complexx_xy")(__return_storage_ptr__, param_1, param_2); }
@@ -388,6 +662,29 @@ inline float sd_line(real_2 param_1, real_2 param_2, real_2 param_3) { return Re
 inline real_3* sdgradient_line(real_3* __return_storage_ptr__, real_2 param_1, real_2 param_2, real_2 param_3) { return Resolve<real_3*(*)(real_3*, real_2, real_2, real_2)>("sdgradient_line")(__return_storage_ptr__, param_1, param_2, param_3); }
 inline int init_hex_rots() { return Resolve<int(*)()>("init_hex_rots")(); }
 inline real_2 expi(float param_1) { return Resolve<real_2(*)(float)>("expi")(param_1); }
+inline printer operator,(printer param_1, print_format param_2) { return Resolve<printer(*)(printer, print_format)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, char* param_2) { return Resolve<printer(*)(printer, char*)>("operator,")(param_1, param_2); }
+// inline printer operator,(printer param_1, char* param_2) { return Resolve<printer(*)(printer, char*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, wchar_t* param_2) { return Resolve<printer(*)(printer, wchar_t*)>("operator,")(param_1, param_2); }
+// inline printer operator,(printer param_1, wchar_t* param_2) { return Resolve<printer(*)(printer, wchar_t*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, char param_2) { return Resolve<printer(*)(printer, char)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, int param_2) { return Resolve<printer(*)(printer, int)>("operator,")(param_1, param_2); }
+// inline printer operator,(printer param_1, T_HRESULT param_2) { return Resolve<printer(*)(printer, T_HRESULT)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, long64 param_2) { return Resolve<printer(*)(printer, long64)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, uint param_2) { return Resolve<printer(*)(printer, uint)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, ulong64 param_2) { return Resolve<printer(*)(printer, ulong64)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, void* param_2) { return Resolve<printer(*)(printer, void*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, hex_uint param_2) { return Resolve<printer(*)(printer, hex_uint)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, float param_2) { return Resolve<printer(*)(printer, float)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, double param_2) { return Resolve<printer(*)(printer, double)>("operator,")(param_1, param_2); }
+// inline printer operator,(printer param_1, ulong param_2) { return Resolve<printer(*)(printer, ulong)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, int_2 param_2) { return Resolve<printer(*)(printer, int_2)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, int_3* param_2) { return Resolve<printer(*)(printer, int_3*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, real_2 param_2) { return Resolve<printer(*)(printer, real_2)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, real_3* param_2) { return Resolve<printer(*)(printer, real_3*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, real_2x2* param_2) { return Resolve<printer(*)(printer, real_2x2*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, real_3x3* param_2) { return Resolve<printer(*)(printer, real_3x3*)>("operator,")(param_1, param_2); }
+inline printer operator,(printer param_1, real_4* param_2) { return Resolve<printer(*)(printer, real_4*)>("operator,")(param_1, param_2); }
 inline void log_alert() { return Resolve<void(*)()>("log_alert")(); }
 inline void log_flush() { return Resolve<void(*)()>("log_flush")(); }
 inline expandable_buffer* allocate_expandable_buffer(expandable_buffer* __return_storage_ptr__, ulong64 param_1, ulong64 param_2) { return Resolve<expandable_buffer*(*)(expandable_buffer*, ulong64, ulong64)>("allocate_expandable_buffer")(__return_storage_ptr__, param_1, param_2); }
@@ -395,16 +692,24 @@ inline bool expand_memory(expandable_buffer* param_1, ulong64 param_2) { return 
 inline char* load_file_0_terminated(char* param_1) { return Resolve<char*(*)(char*)>("load_file_0_terminated")(param_1); }
 inline int file_dialogue(char* param_1, ulong64 param_2, char* param_3, char* param_4, char* param_5, int param_6) { return Resolve<int(*)(char*, ulong64, char*, char*, char*, int)>("file_dialogue")(param_1, param_2, param_3, param_4, param_5, param_6); }
 inline void adjust_singing(float* param_1) { return Resolve<void(*)(float*)>("adjust_singing")(param_1); }
+// inline bool operator==(bounding_box_2* param_1, bounding_box_2* param_2) { return Resolve<bool(*)(bounding_box_2*, bounding_box_2*)>("operator==")(param_1, param_2); }
 inline bounding_box_2* expand_to(bounding_box_2* __return_storage_ptr__, bounding_box_2* param_1, int_2 param_2) { return Resolve<bounding_box_2*(*)(bounding_box_2*, bounding_box_2*, int_2)>("expand_to")(__return_storage_ptr__, param_1, param_2); }
 inline bounding_box_2* expand_to(bounding_box_2* __return_storage_ptr__, bounding_box_2* param_1, bounding_box_2* param_2) { return Resolve<bounding_box_2*(*)(bounding_box_2*, bounding_box_2*, bounding_box_2*)>("expand_to")(__return_storage_ptr__, param_1, param_2); }
+inline printer operator,(printer param_1, bounding_box_2* param_2) { return Resolve<printer(*)(printer, bounding_box_2*)>("operator,")(param_1, param_2); }
+// inline bool operator==(box_real_2* param_1, box_real_2* param_2) { return Resolve<bool(*)(box_real_2*, box_real_2*)>("operator==")(param_1, param_2); }
 inline box_real_2* expand_to(box_real_2* __return_storage_ptr__, box_real_2* param_1, real_2 param_2) { return Resolve<box_real_2*(*)(box_real_2*, box_real_2*, real_2)>("expand_to")(__return_storage_ptr__, param_1, param_2); }
 inline box_real_2* expand_to(box_real_2* __return_storage_ptr__, box_real_2* param_1, box_real_2* param_2) { return Resolve<box_real_2*(*)(box_real_2*, box_real_2*, box_real_2*)>("expand_to")(__return_storage_ptr__, param_1, param_2); }
+// inline bool operator==(id_t* param_1, id_t* param_2) { return Resolve<bool(*)(id_t*, id_t*)>("operator==")(param_1, param_2); }
+inline printer operator,(printer param_1, translation_list* param_2) { return Resolve<printer(*)(printer, translation_list*)>("operator,")(param_1, param_2); }
+// inline bool operator==(strand* param_1, int param_2) { return Resolve<bool(*)(strand*, int)>("operator==")(param_1, param_2); }
+inline printer operator,(printer param_1, strand* param_2) { return Resolve<printer(*)(printer, strand*)>("operator,")(param_1, param_2); }
 inline uint bsd_checksum(char* param_1) { return Resolve<uint(*)(char*)>("bsd_checksum")(param_1); }
 inline uint remove_entry(translation_map* param_1, char* param_2) { return Resolve<uint(*)(translation_map*, char*)>("remove_entry")(param_1, param_2); }
 inline uchar get_modifier_state(user_input* param_1) { return Resolve<uchar(*)(user_input*)>("get_modifier_state")(param_1); }
 inline void find_max_resolution() { return Resolve<void(*)()>("find_max_resolution")(); }
 inline void export_gif(recording_buffer* param_1, char* param_2, int param_3, int param_4) { return Resolve<void(*)(recording_buffer*, char*, int, int)>("export_gif")(param_1, param_2, param_3, param_4); }
 inline void start_trace(int param_1) { return Resolve<void(*)(int)>("start_trace")(param_1); }
+// inline bool operator==(bounding_box_3* param_1, bounding_box_3* param_2) { return Resolve<bool(*)(bounding_box_3*, bounding_box_3*)>("operator==")(param_1, param_2); }
 inline bounding_box_3* expand_to(bounding_box_3* __return_storage_ptr__, bounding_box_3* param_1, int_3* param_2) { return Resolve<bounding_box_3*(*)(bounding_box_3*, bounding_box_3*, int_3*)>("expand_to")(__return_storage_ptr__, param_1, param_2); }
 inline int_2 get_symmetry_pos(int param_1, int_2 param_2, int param_3, int_2 param_4, int param_5) { return Resolve<int_2(*)(int, int_2, int, int_2, int)>("get_symmetry_pos")(param_1, param_2, param_3, param_4, param_5); }
 inline int_2 get_inv_symmetry_pos(int param_1, int_2 param_2, int param_3, int_2 param_4, int param_5) { return Resolve<int_2(*)(int, int_2, int, int_2, int)>("get_inv_symmetry_pos")(param_1, param_2, param_3, param_4, param_5); }
@@ -420,6 +725,9 @@ inline real_3* tri_noised(real_3* __return_storage_ptr__, real_2 param_1, float 
 inline real_3* tri_noised_lookup(real_3* __return_storage_ptr__, real_2 param_1) { return Resolve<real_3*(*)(real_3*, real_2)>("tri_noised_lookup")(__return_storage_ptr__, param_1); }
 inline real_3* tri_noised_gradient(real_3* __return_storage_ptr__, real_2 param_1, float param_2) { return Resolve<real_3*(*)(real_3*, real_2, float)>("tri_noised_gradient")(__return_storage_ptr__, param_1, param_2); }
 inline real_3* fbmd_gradient(real_3* __return_storage_ptr__, real_2 param_1, float param_2, int param_3, float param_4, float param_5) { return Resolve<real_3*(*)(real_3*, real_2, float, int, float, float)>("fbmd_gradient")(__return_storage_ptr__, param_1, param_2, param_3, param_4, param_5); }
+// inline wall_t* operator*(wall_t* __return_storage_ptr__, wall_t* param_1, float param_2) { return Resolve<wall_t*(*)(wall_t*, wall_t*, float)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline wall_t* operator*(wall_t* __return_storage_ptr__, float param_1, wall_t* param_2) { return Resolve<wall_t*(*)(wall_t*, float, wall_t*)>("operator*")(__return_storage_ptr__, param_1, param_2); }
+// inline wall_t* operator*=(wall_t* __return_storage_ptr__, wall_t* param_1, float param_2) { return Resolve<wall_t*(*)(wall_t*, wall_t*, float)>("operator*=")(__return_storage_ptr__, param_1, param_2); }
 inline int cost(int_3* param_1, int_2 param_2) { return Resolve<int(*)(int_3*, int_2)>("cost")(param_1, param_2); }
 inline real_2 calculate_laser_normal(cell* param_1, body* param_2) { return Resolve<real_2(*)(cell*, body*)>("calculate_laser_normal")(param_1, param_2); }
 inline int ilog(int param_1) { return Resolve<int(*)(int)>("ilog")(param_1); }
@@ -428,34 +736,51 @@ inline explosion_t* create_explosion(real_2 param_1, float param_2, int param_3,
 // inline void SteamInternal_Init_SteamUser(ISteamUser** param_1) { return Resolve<void(*)(ISteamUser**)>("SteamInternal_Init_SteamUser")(param_1); }
 // inline void SteamInternal_Init_SteamUserStats(ISteamUserStats** param_1) { return Resolve<void(*)(ISteamUserStats**)>("SteamInternal_Init_SteamUserStats")(param_1); }
 // inline void SteamInternal_Init_SteamFriends(ISteamFriends** param_1) { return Resolve<void(*)(ISteamFriends**)>("SteamInternal_Init_SteamFriends")(param_1); }
+inline void operator_delete(void* param_1, ulong64 param_2) { return Resolve<void(*)(void*, ulong64)>("operator_delete")(param_1, param_2); }
+inline void operator_delete(void* param_1) { return Resolve<void(*)(void*)>("operator_delete")(param_1); }
 inline char* strstr(char* param_1, char* param_2) { return Resolve<char*(*)(char*, char*)>("strstr")(param_1, param_2); }
 inline bool validate_stream_is_ansi_if_required(_iobuf* param_1) { return Resolve<bool(*)(_iobuf*)>("validate_stream_is_ansi_if_required")(param_1); }
 // inline void write_string_impl(output_adapter_common<char,__crt_stdio_output::stream_output_adapter<char>_>* this, char* param_1, int param_2, int* param_3, __crt_cached_ptd_host* param_4) { return Resolve<void(*)(output_adapter_common<char,__crt_stdio_output::stream_output_adapter<char>_>*, char*, int, int*, __crt_cached_ptd_host*)>("write_string_impl")(this, param_1, param_2, param_3, param_4); }
 // inline bool parse_int_from_format_string(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>* this, int* param_1) { return Resolve<bool(*)(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>*, int*)>("parse_int_from_format_string")(this, param_1); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
 // inline void write_string_impl(output_adapter_common<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>* this, wchar_t* param_1, int param_2, int* param_3, __crt_cached_ptd_host* param_4) { return Resolve<void(*)(output_adapter_common<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>*, wchar_t*, int, int*, __crt_cached_ptd_host*)>("write_string_impl")(this, param_1, param_2, param_3, param_4); }
 // inline bool parse_int_from_format_string(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>* this, int* param_1) { return Resolve<bool(*)(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>*, int*)>("parse_int_from_format_string")(this, param_1); }
 // inline int type_case_s_compute_narrow_string_length(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>* this, int param_1, wchar_t param_2) { return Resolve<int(*)(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>*, int, wchar_t)>("type_case_s_compute_narrow_string_length")(this, param_1, param_2); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
 // inline void write_string(string_output_adapter<char>* this, char* param_1, int param_2, int* param_3, __crt_cached_ptd_host* param_4) { return Resolve<void(*)(string_output_adapter<char>*, char*, int, int*, __crt_cached_ptd_host*)>("write_string")(this, param_1, param_2, param_3, param_4); }
 // inline void write_string(string_output_adapter<wchar_t>* this, wchar_t* param_1, int param_2, int* param_3, __crt_cached_ptd_host* param_4) { return Resolve<void(*)(string_output_adapter<wchar_t>*, wchar_t*, int, int*, __crt_cached_ptd_host*)>("write_string")(this, param_1, param_2, param_3, param_4); }
 // inline int type_case_s_compute_narrow_string_length(output_processor<wchar_t,__crt_stdio_output::string_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::string_output_adapter<wchar_t>_>_>* this, int param_1, wchar_t param_2) { return Resolve<int(*)(output_processor<wchar_t,__crt_stdio_output::string_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::string_output_adapter<wchar_t>_>_>*, int, wchar_t)>("type_case_s_compute_narrow_string_length")(this, param_1, param_2); }
+// inline int operator()<<lambda_d854c62834386a3b23916ad6dae2782d>,<lambda_303760bc4008a2b3ec4768a30b06a80c>_&,<lambda_4780a7ea4f8cbd2590aec34bd14e2bbf>_>(__crt_seh_guarded_call<int>* this, <lambda_d854c62834386a3b23916ad6dae2782d>* param_1, <lambda_303760bc4008a2b3ec4768a30b06a80c>* param_2, <lambda_4780a7ea4f8cbd2590aec34bd14e2bbf>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_d854c62834386a3b23916ad6dae2782d>*, <lambda_303760bc4008a2b3ec4768a30b06a80c>*, <lambda_4780a7ea4f8cbd2590aec34bd14e2bbf>*)>("operator()<<lambda_d854c62834386a3b23916ad6dae2782d>,<lambda_303760bc4008a2b3ec4768a30b06a80c>_&,<lambda_4780a7ea4f8cbd2590aec34bd14e2bbf>_>")(this, param_1, param_2, param_3); }
+// inline int operator()<<lambda_613eff765f5c257adf68e381dfe80f05>,<lambda_ebf663be9fcd9e0b17ed57bdb95b0759>_&,<lambda_872abebd861b7db59b42e49ea65623b0>_>(__crt_seh_guarded_call<int>* this, <lambda_613eff765f5c257adf68e381dfe80f05>* param_1, <lambda_ebf663be9fcd9e0b17ed57bdb95b0759>* param_2, <lambda_872abebd861b7db59b42e49ea65623b0>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_613eff765f5c257adf68e381dfe80f05>*, <lambda_ebf663be9fcd9e0b17ed57bdb95b0759>*, <lambda_872abebd861b7db59b42e49ea65623b0>*)>("operator()<<lambda_613eff765f5c257adf68e381dfe80f05>,<lambda_ebf663be9fcd9e0b17ed57bdb95b0759>_&,<lambda_872abebd861b7db59b42e49ea65623b0>_>")(this, param_1, param_2, param_3); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,16>(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,16>")(this, param_1, param_2); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,8>(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,8>")(this, param_1, param_2); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,10>(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>,__crt_stdio_output::standard_base<wchar_t,__crt_stdio_output::stream_output_adapter<wchar_t>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,10>")(this, param_1, param_2); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,16>(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,16>")(this, param_1, param_2); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,8>(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,8>")(this, param_1, param_2); }
 // inline void type_case_integer_parse_into_buffer<unsigned_int,10>(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>* this, uint param_1, bool param_2) { return Resolve<void(*)(output_processor<char,__crt_stdio_output::stream_output_adapter<char>,__crt_stdio_output::standard_base<char,__crt_stdio_output::stream_output_adapter<char>_>_>*, uint, bool)>("type_case_integer_parse_into_buffer<unsigned_int,10>")(this, param_1, param_2); }
-// inline ulong64 divide(big_integer* param_1, big_integer* param_2) { return Resolve<ulong64(*)(big_integer*, big_integer*)>("divide")(param_1, param_2); }
+inline ulong64 divide(big_integer* param_1, big_integer* param_2) { return Resolve<ulong64(*)(big_integer*, big_integer*)>("divide")(param_1, param_2); }
 // inline SLD_STATUS convert_decimal_string_to_floating_type_common(floating_point_string* param_1, floating_point_value* param_2) { return Resolve<SLD_STATUS(*)(floating_point_string*, floating_point_value*)>("convert_decimal_string_to_floating_type_common")(param_1, param_2); }
 // inline SLD_STATUS convert_hexadecimal_string_to_floating_type_common(floating_point_string* param_1, floating_point_value* param_2) { return Resolve<SLD_STATUS(*)(floating_point_string*, floating_point_value*)>("convert_hexadecimal_string_to_floating_type_common")(param_1, param_2); }
 // inline bool process_string_specifier(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>* this, conversion_mode param_1) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>*, conversion_mode)>("process_string_specifier")(this, param_1); }
 // inline void scan_optional_length_modifier(format_string_parser<char>* this) { return Resolve<void(*)(format_string_parser<char>*)>("scan_optional_length_modifier")(this); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
 // inline bool process_string_specifier(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>* this, conversion_mode param_1) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>*, conversion_mode)>("process_string_specifier")(this, param_1); }
 // inline bool process_string_specifier_tchar<char>(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>* this, conversion_mode param_1, char param_2) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>*, conversion_mode, char)>("process_string_specifier_tchar<char>")(this, param_1, param_2); }
 // inline bool process_string_specifier_tchar<wchar_t>(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>* this, conversion_mode param_1, wchar_t param_2) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::string_input_adapter<char>_>*, conversion_mode, wchar_t)>("process_string_specifier_tchar<wchar_t>")(this, param_1, param_2); }
 // inline bool process_string_specifier_tchar<char>(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>* this, conversion_mode param_1, char param_2) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>*, conversion_mode, char)>("process_string_specifier_tchar<char>")(this, param_1, param_2); }
 // inline bool process_string_specifier_tchar<wchar_t>(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>* this, conversion_mode param_1, wchar_t param_2) { return Resolve<bool(*)(input_processor<char,__crt_stdio_input::stream_input_adapter<char>_>*, conversion_mode, wchar_t)>("process_string_specifier_tchar<wchar_t>")(this, param_1, param_2); }
+// inline int operator()<<lambda_082dd7c0feb7dbdaf245f261e54a6583>,<lambda_f3caf1ecae5fe01a9a1a6239afa44510>_&,<lambda_c640b76c0755ae85b317b35c67c61e6b>_>(__crt_seh_guarded_call<int>* this, <lambda_082dd7c0feb7dbdaf245f261e54a6583>* param_1, <lambda_f3caf1ecae5fe01a9a1a6239afa44510>* param_2, <lambda_c640b76c0755ae85b317b35c67c61e6b>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_082dd7c0feb7dbdaf245f261e54a6583>*, <lambda_f3caf1ecae5fe01a9a1a6239afa44510>*, <lambda_c640b76c0755ae85b317b35c67c61e6b>*)>("operator()<<lambda_082dd7c0feb7dbdaf245f261e54a6583>,<lambda_f3caf1ecae5fe01a9a1a6239afa44510>_&,<lambda_c640b76c0755ae85b317b35c67c61e6b>_>")(this, param_1, param_2, param_3); }
+// inline bool operator()(void* this) { return Resolve<bool(*)(void*)>("operator()")(this); }
+// inline bool operator()(void* this) { return Resolve<bool(*)(void*)>("operator()")(this); }
 inline void try_cor_exit_process(uint param_1) { return Resolve<void(*)(uint)>("try_cor_exit_process")(param_1); }
 inline void exit_or_terminate_process(uint param_1, bool param_2) { return Resolve<void(*)(uint, bool)>("exit_or_terminate_process")(param_1, param_2); }
+// inline void operator()(void* this) { return Resolve<void(*)(void*)>("operator()")(this); }
+// inline void operator()<<lambda_d80eeec6fff315bfe5c115232f3240e3>,<lambda_6e4b09c48022b2350581041d5f6b0c4c>_&,<lambda_2358e3775559c9db80273638284d5e45>_>(__crt_seh_guarded_call<void>* this, <lambda_d80eeec6fff315bfe5c115232f3240e3>* param_1, <lambda_6e4b09c48022b2350581041d5f6b0c4c>* param_2, <lambda_2358e3775559c9db80273638284d5e45>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_d80eeec6fff315bfe5c115232f3240e3>*, <lambda_6e4b09c48022b2350581041d5f6b0c4c>*, <lambda_2358e3775559c9db80273638284d5e45>*)>("operator()<<lambda_d80eeec6fff315bfe5c115232f3240e3>,<lambda_6e4b09c48022b2350581041d5f6b0c4c>_&,<lambda_2358e3775559c9db80273638284d5e45>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_410d79af7f07d98d83a3f525b3859a53>,<lambda_3e16ef9562a7dcce91392c22ab16ea36>_&,<lambda_38119f0e861e05405d8a144b9b982f0a>_>(__crt_seh_guarded_call<void>* this, <lambda_410d79af7f07d98d83a3f525b3859a53>* param_1, <lambda_3e16ef9562a7dcce91392c22ab16ea36>* param_2, <lambda_38119f0e861e05405d8a144b9b982f0a>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_410d79af7f07d98d83a3f525b3859a53>*, <lambda_3e16ef9562a7dcce91392c22ab16ea36>*, <lambda_38119f0e861e05405d8a144b9b982f0a>*)>("operator()<<lambda_410d79af7f07d98d83a3f525b3859a53>,<lambda_3e16ef9562a7dcce91392c22ab16ea36>_&,<lambda_38119f0e861e05405d8a144b9b982f0a>_>")(this, param_1, param_2, param_3); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
+// inline int operator()<<lambda_638799b9deba96c50f710eeac98168cd>,<lambda_22ebabd17bc4fa466a2aca6d8deb888d>_&,<lambda_a6f7d7db0129f75315ebf26d50c089f1>_>(__crt_seh_guarded_call<int>* this, <lambda_638799b9deba96c50f710eeac98168cd>* param_1, <lambda_22ebabd17bc4fa466a2aca6d8deb888d>* param_2, <lambda_a6f7d7db0129f75315ebf26d50c089f1>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_638799b9deba96c50f710eeac98168cd>*, <lambda_22ebabd17bc4fa466a2aca6d8deb888d>*, <lambda_a6f7d7db0129f75315ebf26d50c089f1>*)>("operator()<<lambda_638799b9deba96c50f710eeac98168cd>,<lambda_22ebabd17bc4fa466a2aca6d8deb888d>_&,<lambda_a6f7d7db0129f75315ebf26d50c089f1>_>")(this, param_1, param_2, param_3); }
+// inline int operator()<<lambda_7777bce6b2f8c936911f934f8298dc43>,<lambda_f03950bc5685219e0bcd2087efbe011e>_&,<lambda_3883c3dff614d5e0c5f61bb1ac94921c>_>(__crt_seh_guarded_call<int>* this, <lambda_7777bce6b2f8c936911f934f8298dc43>* param_1, <lambda_f03950bc5685219e0bcd2087efbe011e>* param_2, <lambda_3883c3dff614d5e0c5f61bb1ac94921c>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_7777bce6b2f8c936911f934f8298dc43>*, <lambda_f03950bc5685219e0bcd2087efbe011e>*, <lambda_3883c3dff614d5e0c5f61bb1ac94921c>*)>("operator()<<lambda_7777bce6b2f8c936911f934f8298dc43>,<lambda_f03950bc5685219e0bcd2087efbe011e>_&,<lambda_3883c3dff614d5e0c5f61bb1ac94921c>_>")(this, param_1, param_2, param_3); }
 // inline int ftprintf<_iobuf_*,wchar_t_const_*,wchar_t_const_*_const_&,wchar_t_const_*_const_&,unsigned_int_const_&>(_iobuf** param_1, wchar_t** param_2, wchar_t** param_3, wchar_t** param_4, uint* param_5) { return Resolve<int(*)(_iobuf**, wchar_t**, wchar_t**, wchar_t**, uint*)>("ftprintf<_iobuf_*,wchar_t_const_*,wchar_t_const_*_const_&,wchar_t_const_*_const_&,unsigned_int_const_&>")(param_1, param_2, param_3, param_4, param_5); }
 // inline void common_assert_to_message_box_build_string<wchar_t>(wchar_t* param_1, ulong64 param_2, wchar_t* param_3, wchar_t* param_4, uint param_5, void* param_6) { return Resolve<void(*)(wchar_t*, ulong64, wchar_t*, wchar_t*, uint, void*)>("common_assert_to_message_box_build_string<wchar_t>")(param_1, param_2, param_3, param_4, param_5, param_6); }
 inline double acos(double param_1) { return Resolve<double(*)(double)>("acos")(param_1); }
@@ -474,6 +799,9 @@ inline float exp2f(float param_1) { return Resolve<float(*)(float)>("exp2f")(par
 inline float exp2f_internal(float param_1) { return Resolve<float(*)(float)>("exp2f_internal")(param_1); }
 inline void expf_sse2() { return Resolve<void(*)()>("expf_sse2")(); }
 inline void expf() { return Resolve<void(*)()>("expf")(); }
+// inline void operator()<<lambda_842d9ff0dc9ef11c61343bbaebe7f885>,<lambda_c5860995281e5c4ce005b3de8f5874ee>_&,<lambda_d90129c13df834fdcbf8d2b88dafcf2d>_>(__crt_seh_guarded_call<void>* this, <lambda_842d9ff0dc9ef11c61343bbaebe7f885>* param_1, <lambda_c5860995281e5c4ce005b3de8f5874ee>* param_2, <lambda_d90129c13df834fdcbf8d2b88dafcf2d>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_842d9ff0dc9ef11c61343bbaebe7f885>*, <lambda_c5860995281e5c4ce005b3de8f5874ee>*, <lambda_d90129c13df834fdcbf8d2b88dafcf2d>*)>("operator()<<lambda_842d9ff0dc9ef11c61343bbaebe7f885>,<lambda_c5860995281e5c4ce005b3de8f5874ee>_&,<lambda_d90129c13df834fdcbf8d2b88dafcf2d>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_886d6c58226a84441f68b9f2b8217b83>,<lambda_ab61a845afdef5b7c387490eaf3616ee>_&,<lambda_f7f22ab5edc0698d5f6905b0d3f44752>_>(__crt_seh_guarded_call<void>* this, <lambda_886d6c58226a84441f68b9f2b8217b83>* param_1, <lambda_ab61a845afdef5b7c387490eaf3616ee>* param_2, <lambda_f7f22ab5edc0698d5f6905b0d3f44752>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_886d6c58226a84441f68b9f2b8217b83>*, <lambda_ab61a845afdef5b7c387490eaf3616ee>*, <lambda_f7f22ab5edc0698d5f6905b0d3f44752>*)>("operator()<<lambda_886d6c58226a84441f68b9f2b8217b83>,<lambda_ab61a845afdef5b7c387490eaf3616ee>_&,<lambda_f7f22ab5edc0698d5f6905b0d3f44752>_>")(this, param_1, param_2, param_3); }
+// inline int operator()<<lambda_c376a267cfb53b6959b3b692ec76b120>,<lambda_9a32fed5bf61b6b509b2d3f6003082a1>_&,<lambda_572fbb9fa0ab338edf41edfd4b5fcc8d>_>(__crt_seh_guarded_call<int>* this, <lambda_c376a267cfb53b6959b3b692ec76b120>* param_1, <lambda_9a32fed5bf61b6b509b2d3f6003082a1>* param_2, <lambda_572fbb9fa0ab338edf41edfd4b5fcc8d>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_c376a267cfb53b6959b3b692ec76b120>*, <lambda_9a32fed5bf61b6b509b2d3f6003082a1>*, <lambda_572fbb9fa0ab338edf41edfd4b5fcc8d>*)>("operator()<<lambda_c376a267cfb53b6959b3b692ec76b120>,<lambda_9a32fed5bf61b6b509b2d3f6003082a1>_&,<lambda_572fbb9fa0ab338edf41edfd4b5fcc8d>_>")(this, param_1, param_2, param_3); }
 inline double floor(double param_1) { return Resolve<double(*)(double)>("floor")(param_1); }
 inline double floor_soft(double param_1) { return Resolve<double(*)(double)>("floor_soft")(param_1); }
 inline float floorf(float param_1) { return Resolve<float(*)(float)>("floorf")(param_1); }
@@ -484,6 +812,8 @@ inline double frexp(double param_1, int* param_2) { return Resolve<double(*)(dou
 // inline bool common_fseek_binary_mode_read_only_fast_track_nolock(__crt_stdio_stream param_1, long64 param_2, int param_3) { return Resolve<bool(*)(__crt_stdio_stream, long64, int)>("common_fseek_binary_mode_read_only_fast_track_nolock")(param_1, param_2, param_3); }
 // inline long64 common_ftell_translated_utf8_nolock(__crt_stdio_stream param_1, long64 param_2, __crt_cached_ptd_host* param_3) { return Resolve<long64(*)(__crt_stdio_stream, long64, __crt_cached_ptd_host*)>("common_ftell_translated_utf8_nolock")(param_1, param_2, param_3); }
 // inline long64 common_ftell_read_mode_nolock(__crt_stdio_stream param_1, long64 param_2, long64 param_3, __crt_cached_ptd_host* param_4) { return Resolve<long64(*)(__crt_stdio_stream, long64, long64, __crt_cached_ptd_host*)>("common_ftell_read_mode_nolock")(param_1, param_2, param_3, param_4); }
+// inline ulong64 operator()(void* this) { return Resolve<ulong64(*)(void*)>("operator()")(this); }
+// inline ulong64 operator()<<lambda_a2589f19c515cac03caf6db9c38355e9>,<lambda_26974eb511f701c600fccfa2a97a8e1b>_&,<lambda_ad9ce2f38261e34e8a422b9cc35dfe8d>_>(__crt_seh_guarded_call<unsigned___int64>* this, <lambda_a2589f19c515cac03caf6db9c38355e9>* param_1, <lambda_26974eb511f701c600fccfa2a97a8e1b>* param_2, <lambda_ad9ce2f38261e34e8a422b9cc35dfe8d>* param_3) { return Resolve<ulong64(*)(__crt_seh_guarded_call<unsigned___int64>*, <lambda_a2589f19c515cac03caf6db9c38355e9>*, <lambda_26974eb511f701c600fccfa2a97a8e1b>*, <lambda_ad9ce2f38261e34e8a422b9cc35dfe8d>*)>("operator()<<lambda_a2589f19c515cac03caf6db9c38355e9>,<lambda_26974eb511f701c600fccfa2a97a8e1b>_&,<lambda_ad9ce2f38261e34e8a422b9cc35dfe8d>_>")(this, param_1, param_2, param_3); }
 inline double ldexp(double param_1, int param_2) { return Resolve<double(*)(double, int)>("ldexp")(param_1, param_2); }
 inline void log() { return Resolve<void(*)()>("log")(); }
 inline void logf_sse2() { return Resolve<void(*)()>("logf_sse2")(); }
@@ -506,16 +836,23 @@ inline void terminate() { return Resolve<void(*)()>("terminate")(); }
 // inline void SetUnwindTryBlock(ulong64* param_1, _xDISPATCHER_CONTEXT* param_2, _s_FuncInfo* param_3, int param_4) { return Resolve<void(*)(ulong64*, _xDISPATCHER_CONTEXT*, _s_FuncInfo*, int)>("SetUnwindTryBlock")(param_1, param_2, param_3, param_4); }
 // inline int GetUnwindTryBlock(ulong64* param_1, _xDISPATCHER_CONTEXT* param_2, _s_FuncInfo* param_3) { return Resolve<int(*)(ulong64*, _xDISPATCHER_CONTEXT*, _s_FuncInfo*)>("GetUnwindTryBlock")(param_1, param_2, param_3); }
 // inline uchar IsInExceptionSpec(EHExceptionRecord* param_1, _s_ESTypeList* param_2) { return Resolve<uchar(*)(EHExceptionRecord*, _s_ESTypeList*)>("IsInExceptionSpec")(param_1, param_2); }
-inline int strcpy_s(char* param_1, ulong64 param_2, char* param_3) { return Resolve<int(*)(char*, ulong64, char*)>("strcpy_s")(param_1, param_2, param_3); }
+// inline int strcpy_s(char* param_1, ulong64 param_2, char* param_3) { return Resolve<int(*)(char*, ulong64, char*)>("strcpy_s")(param_1, param_2, param_3); }
 // inline void* try_get_function_slow(function_id param_1, char* param_2, module_id* param_3, module_id* param_4) { return Resolve<void*(*)(function_id, char*, module_id*, module_id*)>("try_get_function_slow")(param_1, param_2, param_3, param_4); }
-inline void destroy_fls(void* param_1) { return Resolve<void(*)(void*)>("destroy_fls")(param_1); }
+// inline void destroy_fls(void* param_1) { return Resolve<void(*)(void*)>("destroy_fls")(param_1); }
 // inline void construct_ptd_array(__acrt_ptd* param_1) { return Resolve<void(*)(__acrt_ptd*)>("construct_ptd_array")(param_1); }
 // inline void destroy_ptd_array(__acrt_ptd* param_1) { return Resolve<void(*)(__acrt_ptd*)>("destroy_ptd_array")(param_1); }
+// inline void operator()<<lambda_0ae27a3a962d80f24befdcbee591983d>,<lambda_8d0ee55de4b1038c4002e0adecdf1839>_&,<lambda_dc504788e8f1664fe9b84e20bfb512f2>_>(__crt_seh_guarded_call<void>* this, <lambda_0ae27a3a962d80f24befdcbee591983d>* param_1, <lambda_8d0ee55de4b1038c4002e0adecdf1839>* param_2, <lambda_dc504788e8f1664fe9b84e20bfb512f2>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_0ae27a3a962d80f24befdcbee591983d>*, <lambda_8d0ee55de4b1038c4002e0adecdf1839>*, <lambda_dc504788e8f1664fe9b84e20bfb512f2>*)>("operator()<<lambda_0ae27a3a962d80f24befdcbee591983d>,<lambda_8d0ee55de4b1038c4002e0adecdf1839>_&,<lambda_dc504788e8f1664fe9b84e20bfb512f2>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_aa87e3671a710a21b5dc78c0bdf72e11>,<lambda_92619d2358a28f41a33ba319515a20b9>_&,<lambda_6992ecaafeb10aed2b74cb1fae11a551>_>(__crt_seh_guarded_call<void>* this, <lambda_aa87e3671a710a21b5dc78c0bdf72e11>* param_1, <lambda_92619d2358a28f41a33ba319515a20b9>* param_2, <lambda_6992ecaafeb10aed2b74cb1fae11a551>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_aa87e3671a710a21b5dc78c0bdf72e11>*, <lambda_92619d2358a28f41a33ba319515a20b9>*, <lambda_6992ecaafeb10aed2b74cb1fae11a551>*)>("operator()<<lambda_aa87e3671a710a21b5dc78c0bdf72e11>,<lambda_92619d2358a28f41a33ba319515a20b9>_&,<lambda_6992ecaafeb10aed2b74cb1fae11a551>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_f2e299630e499de9f9a165e60fcd3db5>,<lambda_2ae9d31cdba2644fcbeaf08da7c24588>_&,<lambda_40d01ff24d0e7b3814fdbdcee8eab3c7>_>(__crt_seh_guarded_call<void>* this, <lambda_f2e299630e499de9f9a165e60fcd3db5>* param_1, <lambda_2ae9d31cdba2644fcbeaf08da7c24588>* param_2, <lambda_40d01ff24d0e7b3814fdbdcee8eab3c7>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_f2e299630e499de9f9a165e60fcd3db5>*, <lambda_2ae9d31cdba2644fcbeaf08da7c24588>*, <lambda_40d01ff24d0e7b3814fdbdcee8eab3c7>*)>("operator()<<lambda_f2e299630e499de9f9a165e60fcd3db5>,<lambda_2ae9d31cdba2644fcbeaf08da7c24588>_&,<lambda_40d01ff24d0e7b3814fdbdcee8eab3c7>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_2d41944a1d46af3157314b8a01080d33>,<lambda_8f455de75cd7d7f24b4096f044d8b9e6>_&,<lambda_aa500f224e6afead328df44964fe2772>_>(__crt_seh_guarded_call<void>* this, <lambda_2d41944a1d46af3157314b8a01080d33>* param_1, <lambda_8f455de75cd7d7f24b4096f044d8b9e6>* param_2, <lambda_aa500f224e6afead328df44964fe2772>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_2d41944a1d46af3157314b8a01080d33>*, <lambda_8f455de75cd7d7f24b4096f044d8b9e6>*, <lambda_aa500f224e6afead328df44964fe2772>*)>("operator()<<lambda_2d41944a1d46af3157314b8a01080d33>,<lambda_8f455de75cd7d7f24b4096f044d8b9e6>_&,<lambda_aa500f224e6afead328df44964fe2772>_>")(this, param_1, param_2, param_3); }
+// inline void operator()<<lambda_efdfa57d1f175319df784efa44bb7b81>,<lambda_5f0a4c1567f8adc6734073e5d1e1b35c>_&,<lambda_2e8a7d3640ea6ccb4c2413664c2db6fd>_>(__crt_seh_guarded_call<void>* this, <lambda_efdfa57d1f175319df784efa44bb7b81>* param_1, <lambda_5f0a4c1567f8adc6734073e5d1e1b35c>* param_2, <lambda_2e8a7d3640ea6ccb4c2413664c2db6fd>* param_3) { return Resolve<void(*)(__crt_seh_guarded_call<void>*, <lambda_efdfa57d1f175319df784efa44bb7b81>*, <lambda_5f0a4c1567f8adc6734073e5d1e1b35c>*, <lambda_2e8a7d3640ea6ccb4c2413664c2db6fd>*)>("operator()<<lambda_efdfa57d1f175319df784efa44bb7b81>,<lambda_5f0a4c1567f8adc6734073e5d1e1b35c>_&,<lambda_2e8a7d3640ea6ccb4c2413664c2db6fd>_>")(this, param_1, param_2, param_3); }
 // inline bool should_round_up(double* param_1, ulong64 param_2, short param_3, __acrt_rounding_mode param_4) { return Resolve<bool(*)(double*, ulong64, short, __acrt_rounding_mode)>("should_round_up")(param_1, param_2, param_3, param_4); }
 inline int fegetround() { return Resolve<int(*)()>("fegetround")(); }
 // inline int common_expand_argv_wildcards<wchar_t>(wchar_t** param_1, wchar_t*** param_2) { return Resolve<int(*)(wchar_t**, wchar_t***)>("common_expand_argv_wildcards<wchar_t>")(param_1, param_2); }
 // inline int common_xtox_s<unsigned_long,wchar_t>(ulong param_1, wchar_t* param_2, ulong64 param_3, uint param_4, bool param_5) { return Resolve<int(*)(ulong, wchar_t*, ulong64, uint, bool)>("common_xtox_s<unsigned_long,wchar_t>")(param_1, param_2, param_3, param_4, param_5); }
 // inline int common_xtox<unsigned_long,wchar_t>(ulong param_1, wchar_t* param_2, ulong64 param_3, uint param_4, bool param_5) { return Resolve<int(*)(ulong, wchar_t*, ulong64, uint, bool)>("common_xtox<unsigned_long,wchar_t>")(param_1, param_2, param_3, param_4, param_5); }
+// inline int operator()(void* this) { return Resolve<int(*)(void*)>("operator()")(this); }
+// inline int operator()<<lambda_9291da6fb19fed9e7668d36b7e9903ee>,<lambda_e8d85a8178367c0d1135ba66de989cf6>_&,<lambda_2aa1c5fac2b3ecd63b0b04056e47917d>_>(__crt_seh_guarded_call<int>* this, <lambda_9291da6fb19fed9e7668d36b7e9903ee>* param_1, <lambda_e8d85a8178367c0d1135ba66de989cf6>* param_2, <lambda_2aa1c5fac2b3ecd63b0b04056e47917d>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_9291da6fb19fed9e7668d36b7e9903ee>*, <lambda_e8d85a8178367c0d1135ba66de989cf6>*, <lambda_2aa1c5fac2b3ecd63b0b04056e47917d>*)>("operator()<<lambda_9291da6fb19fed9e7668d36b7e9903ee>,<lambda_e8d85a8178367c0d1135ba66de989cf6>_&,<lambda_2aa1c5fac2b3ecd63b0b04056e47917d>_>")(this, param_1, param_2, param_3); }
 inline double acos_fma(double param_1) { return Resolve<double(*)(double)>("acos_fma")(param_1); }
 inline double atan2_fma(double param_1, double param_2) { return Resolve<double(*)(double, double)>("atan2_fma")(param_1, param_2); }
 inline float atan2f_fma(float param_1, float param_2) { return Resolve<float(*)(float, float)>("atan2f_fma")(param_1, param_2); }
@@ -524,6 +861,8 @@ inline void floorf_sse41() { return Resolve<void(*)()>("floorf_sse41")(); }
 inline void ceil_sse41() { return Resolve<void(*)()>("ceil_sse41")(); }
 inline void ceilf_sse41() { return Resolve<void(*)()>("ceilf_sse41")(); }
 inline float exp2f_fma(float param_1) { return Resolve<float(*)(float)>("exp2f_fma")(param_1); }
+// inline int operator()<<lambda_ad8af0d99a0adf03d037d7dffe354bb5>,<lambda_c9ba49e555ba839a7b07aa3fbecb7617>_&,<lambda_2f1ebd5d68526518146ae959c9e734c8>_>(__crt_seh_guarded_call<int>* this, <lambda_ad8af0d99a0adf03d037d7dffe354bb5>* param_1, <lambda_c9ba49e555ba839a7b07aa3fbecb7617>* param_2, <lambda_2f1ebd5d68526518146ae959c9e734c8>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_ad8af0d99a0adf03d037d7dffe354bb5>*, <lambda_c9ba49e555ba839a7b07aa3fbecb7617>*, <lambda_2f1ebd5d68526518146ae959c9e734c8>*)>("operator()<<lambda_ad8af0d99a0adf03d037d7dffe354bb5>,<lambda_c9ba49e555ba839a7b07aa3fbecb7617>_&,<lambda_2f1ebd5d68526518146ae959c9e734c8>_>")(this, param_1, param_2, param_3); }
+// inline int operator()<<lambda_a37b2b86f63e897a80ea819b0eb08c01>,<lambda_38ce7e780aa69e748d6df282ebc68efe>_&,<lambda_99fb1378e971ab6e7edea83e3a7a83a2>_>(__crt_seh_guarded_call<int>* this, <lambda_a37b2b86f63e897a80ea819b0eb08c01>* param_1, <lambda_38ce7e780aa69e748d6df282ebc68efe>* param_2, <lambda_99fb1378e971ab6e7edea83e3a7a83a2>* param_3) { return Resolve<int(*)(__crt_seh_guarded_call<int>*, <lambda_a37b2b86f63e897a80ea819b0eb08c01>*, <lambda_38ce7e780aa69e748d6df282ebc68efe>*, <lambda_99fb1378e971ab6e7edea83e3a7a83a2>*)>("operator()<<lambda_a37b2b86f63e897a80ea819b0eb08c01>,<lambda_38ce7e780aa69e748d6df282ebc68efe>_&,<lambda_99fb1378e971ab6e7edea83e3a7a83a2>_>")(this, param_1, param_2, param_3); }
 // inline write_result* write_double_translated_ansi_nolock(write_result* __return_storage_ptr__, int param_1, char* param_2, uint param_3, __crt_cached_ptd_host* param_4) { return Resolve<write_result*(*)(write_result*, int, char*, uint, __crt_cached_ptd_host*)>("write_double_translated_ansi_nolock")(__return_storage_ptr__, param_1, param_2, param_3, param_4); }
 // inline bool stream_is_at_end_of_file_nolock(__crt_stdio_stream param_1) { return Resolve<bool(*)(__crt_stdio_stream)>("stream_is_at_end_of_file_nolock")(param_1); }
 inline int translate_ansi_or_utf8_nolock(int param_1, char* param_2, ulong64 param_3, wchar_t* param_4, ulong64 param_5) { return Resolve<int(*)(int, char*, ulong64, wchar_t*, ulong64)>("translate_ansi_or_utf8_nolock")(param_1, param_2, param_3, param_4, param_5); }

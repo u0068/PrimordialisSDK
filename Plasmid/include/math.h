@@ -8,8 +8,8 @@
 
 #include "general.h"
 
-namespace P {
-
+namespace P
+{
     inline uint32_t HashId(const char *name) {
         uint32_t hash = 2166136261u;
 
@@ -68,5 +68,36 @@ namespace P {
             angle_diff = -angle_diff;
         }
         return angle_diff;
+    }
+
+    // For some reason the game's math stuff doesn't work properly
+    // Here temporary fixes
+    inline float cross(const real_2 a, const real_2 b) {
+        return a.y * b.x - a.x * b.y;
+    }
+    inline float dot(const real_2 a, const real_2 b) {
+        return a.x * b.x + a.y * b.y;
+    }
+    inline real_2 operator+(const real_2 a, const real_2 b) {
+        return {.x = a.x + b.x, .y = a.y + b.y};
+    }
+    inline real_2 operator-(const real_2 a, const real_2 b) {
+        return {.x = a.x - b.x, .y = a.y - b.y};
+    }
+    inline real_2 operator*(const real_2 a, const float b) {
+        return {.x = a.x * b, .y = a.y * b};
+    }
+    inline real_2 operator/(const real_2 a, const float b) {
+        return {.x = a.x / b, .y = a.y / b};
+    }
+    inline float norm(real_2 a) {
+        return sqrt(dot(a, a));
+    }
+    inline real_2 normalize_or_zero(real_2 a) {
+        const float n = norm(a);
+        if (n > 0.001f) {
+            return a / n;
+        }
+        return real_2{.x=0.0,.y=0.0};
     }
 }

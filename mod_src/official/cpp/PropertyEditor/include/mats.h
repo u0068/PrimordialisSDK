@@ -2,8 +2,7 @@
 #include "plasmid_api.h"
 
 inline bool reset_mats_on_reload = false;
-inline bool has_initialised_mats = false;
-constexpr int n_vanilla_mats = 88;
+static int n_vanilla_mats = 0;
 
 inline P::material_t CopyMaterial(P::material_t mat) {
     auto buffer = new char{};
@@ -53,15 +52,18 @@ inline void LoadAllMats(const fs::path& file_path) {
     file.close();
 }
 
-inline void InitMaterialsHook() {
-    if (not reset_mats_on_reload and has_initialised_mats) {
-        // TO-DO: Get number of vanilla cells automatically
+inline void InitMaterialsPreHook() {
+    if (not reset_mats_on_reload and n_vanilla_mats != 0) {
         P::next_icon_index = n_vanilla_mats-1;
         return;
     }
     P::Next<void>();
+}
+
+inline void InitMaterialsPostHook() {
+    P::Next<void>();
     if (!P::IsThreadSafe()) {
         return;
     }
-    has_initialised_mats = true;
+    n_vanilla_mats = P::n_materials;
 }

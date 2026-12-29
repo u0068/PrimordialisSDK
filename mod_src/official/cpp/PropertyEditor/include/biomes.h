@@ -11,10 +11,15 @@ union biome_id {
     char string[5];
 };
 
-inline void InitBiomeTypesHook() {
+
+inline void InitBiomeTypesPreHook() {
     if (not reset_biomes_on_reload and has_initialised_biomes) {
         return;
     }
+    P::Next<void>();
+}
+
+inline void InitBiomeTypesPostHook() {
     P::Next<void>();
     if (!P::IsThreadSafe()) {
         return;

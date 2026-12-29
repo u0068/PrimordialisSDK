@@ -19,11 +19,22 @@ inline ImGuiAPI imgui_api{
     UnregisterUI,
 };
 
-bool show_demo_window = true;
+static bool show_demo_window = false;
+static bool show_welcome_window = true;
 
 void DrawUI() {
     imgui_api.context = ImGui::GetCurrentContext();
     // P::Log() << "Context: " << imgui_api.context << '\n';
+
+    if (show_welcome_window) {
+        ImGui::Begin("Welcome", &show_welcome_window);
+        ImGui::Text("If you see this, it means that ImGui is working properly!");
+        ImGui::Separator();
+        ImGui::Checkbox("Open demo window", &show_demo_window);
+        ImGui::Separator();
+        ImGui::Text("Feel free to close this window.");
+        ImGui::End();
+    }
 
     if (show_demo_window) {
         ImGui::ShowDemoWindow(&show_demo_window);

@@ -105,13 +105,13 @@ inline void DrawBiomeTypesEditor() {
 
     if (ImGui::Button("Regenerate map")) {
         P::w->starting_game = true;
-        P::w->loading_screen = false;
-        P::w->done_loading = false;
-        P::w->fade_in = 1.0f;
-        P::w->start_trans = 1.0f;
-        P::w->starting_new_run = false;
-        P::w->starting_sandbox = true;
-        P::w->sandbox_start_params.loading = false;
+        // P::w->loading_screen = false;
+        // P::w->done_loading = false;
+        // P::w->fade_in = 1.0f;
+        // P::w->start_trans = 1.0f;
+        // P::w->starting_new_run = false;
+        // P::w->starting_sandbox = true;
+        // P::w->sandbox_start_params.loading = false;
 
         has_just_regened_map = true;
         was_in_map_mode = P::w->map_mode;

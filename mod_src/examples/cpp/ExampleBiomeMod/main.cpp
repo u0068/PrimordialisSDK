@@ -62,18 +62,25 @@ void OnInitBiomeTypes() {
     // new_biome_type->id = P::str_to_id("NEW2");
     // ...
 
+    // We can also edit existing biome types
+    // Lets make dark zone bright
+    P::biome_type* dark_zone_biome_type = &P::w->biome_types[P::get_biome_index(P::str_to_id("DARK"))];
+    dark_zone_biome_type->light = 1.0f;
+
     // Add creatures like this:
     P::add_creature_spawn_chance(P::get_biome_index(new_biome_type->id), P::str_to_id("DUMY"), 0.1f, 1, 1.0f);
 }
 
 struct biome {
+    // Vanilla biomes have 1 core each so this doesnt really need to be a vector
+    // I might lay this out better in the future
     std::vector<P::biome_core*> cores;
     std::vector<P::biome_node*> nodes;
 };
 static std::unordered_map<uint, biome> vanilla_biomes;
 
 void AddExampleBiome() {
-    auto new_core = P::create_biome_core(P::HashId("NEW1"), 1000);
+    auto new_core = P::create_biome_core(P::HashId("NEW1"), /* target size = */1000);
     // We need to add at least 1 biome node and edge to make out biome a part of the map
     // Edges are spring constraints that determine the shape of the map
     auto* other_node = vanilla_biomes[P::str_to_id("ICEE")].nodes[0]; // The 0th node of the ice biome
@@ -99,6 +106,9 @@ void AddExampleBiome() {
 
     // You can also merge biomes, which removes the walls separating them like with STRT and TOXC
     P::merge_biomes(new_core, other_core);
+
+    // We can also modify existing biome cores, nodes, edges, entrances, etc
+    // Currently its a pain to find the thing that you want to edit, I will make a tool to make that easier later
 }
 
 void OnAdjustBiomeNodes(float param_1) {

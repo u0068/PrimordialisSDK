@@ -1,7 +1,18 @@
 #pragma once
 #include "general.h"
 
+enum ACTIONS {
+    ACT_IDLE,
+    ACT_CHASE,
+    ACT_SEARCH,
+    ACT_ATTACK,
+    ACT_RUN,
+    ACT_GOTO,
+    N_ACTIONS
+};
+
 namespace P {
+
     // Allows you to refer to a material using its pointer, index, filename, numeric id, string id interchangeably
     struct CreatureRef : Internal::ObjRef<creature_t> {
     private:

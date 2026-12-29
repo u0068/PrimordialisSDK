@@ -1,7 +1,7 @@
 #pragma once
 #include "include/plasmid_log.h"
 #include <mutex>
-#include <windows.h>
+#include <Windows.h>
 #include <dbghelp.h>
 
 #pragma comment(lib, "dbghelp.lib")
