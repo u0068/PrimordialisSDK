@@ -1,5 +1,6 @@
 #pragma once
 
+#include <lua.hpp>
 #include <windows.h>
 #include "typedefs.h"
 namespace P {
@@ -47,7 +48,7 @@ struct lightning_t;
 struct line_render_info;
 struct link_attractor_t;
 struct looping_sound;
-struct lua_State;
+// struct lua_State;
 struct magnetic_field_t;
 struct memory_manager;
 struct mutation_item;
@@ -2204,9 +2205,9 @@ struct particle_type_t
     bool streak;
     bool draw_on_top;
 };
-struct lua_State
-{
-};
+// struct lua_State
+// {
+// };
 struct body
 {
     int id;

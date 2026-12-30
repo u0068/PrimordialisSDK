@@ -1,0 +1,7 @@
+{
+  "name": "LuaFFISymbolResolution",
+  "description": "Lets you resolve symbols to do stuff like editing cell and body tables directly with lua.",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/u0068/PrimordialisSDK",
+  "dependencies": []
+}

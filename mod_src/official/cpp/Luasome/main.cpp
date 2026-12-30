@@ -1,6 +1,6 @@
 #pragma once
 #include <format>
-#include <lua.hpp>
+// #include <lua.hpp>
 #include <plasmid_api.h>
 #include <include/primordialis_log.h>
 #include "yaml-cpp/yaml.h"
@@ -70,13 +70,13 @@ void LuaInitHook(lua_State *L) {
     // P::Log() << "LuaInitHook L = " << L;
 
     lua_pushcfunction(L, gamelua_get_mods_dir);
-    lua_setfield(L, LUA_GLOBALSINDEX, "get_mods_dir");
+    lua_setglobal(L, "get_mods_dir");
     lua_pushcfunction(L, gamelua_get_own_dir);
-    lua_setfield(L, LUA_GLOBALSINDEX, "get_own_dir");
+    lua_setglobal(L, "get_own_dir");
     lua_pushcfunction(L, gamelua_log);
-    lua_setfield(L, LUA_GLOBALSINDEX, "log");
+    lua_setglobal(L, "log");
     lua_pushcfunction(L, gamelua_elog);
-    lua_setfield(L, LUA_GLOBALSINDEX, "elog");
+    lua_setglobal(L, "elog");
 
     RunLuaFile(L, P::mod_path / "pre.lua");
     P::Next<void>(L);

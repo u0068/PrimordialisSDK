@@ -12,3 +12,8 @@ target_include_directories(Plasmid
         INTERFACE
         ${CMAKE_CURRENT_SOURCE_DIR}
 )
+
+target_link_libraries(Plasmid INTERFACE
+        ${CMAKE_SOURCE_DIR}/third_party/lua/lib/lua51.lib
+        lua_headers
+)
